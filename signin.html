@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Uniself</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+
+  <div class="auth-container">
+    <!-- Left Sidebar: Brand & Dynamic Quote Carousel -->
+    <div class="auth-sidebar">
+      <a href="home.html" class="auth-logo">Uni<span class="dot">self</span></a>
+
+      <div class="auth-sidebar-content">
+        <div class="auth-quote-wrapper">
+          <div class="auth-quote-item active">
+            <blockquote class="auth-quote">
+              "A room without books is like a body without a soul."
+            </blockquote>
+            <cite class="auth-quote-author">— Cicero</cite>
+          </div>
+          <div class="auth-quote-item">
+            <blockquote class="auth-quote">
+              "Reading is a conversation. All books talk. But a good book listens as well."
+            </blockquote>
+            <cite class="auth-quote-author">— Mark Haddon</cite>
+          </div>
+          <div class="auth-quote-item">
+            <blockquote class="auth-quote">
+              "Books are a uniquely portable magic."
+            </blockquote>
+            <cite class="auth-quote-author">— Stephen King</cite>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-sidebar-footer">
+        <span>© 2026 Uniself Marketplace. All rights reserved.</span>
+      </div>
+    </div>
+
+    <!-- Right Content: Form -->
+    <div class="auth-content">
+      <div class="auth-form-card">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Access your account and resume your reading journey</p>
+
+        <!-- Social Sign In -->
+        <div class="social-login-grid">
+          <button class="social-login-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12.24 10.285V13.4h6.887c-.275 1.565-1.88 4.604-6.887 4.604-4.33 0-7.859-3.578-7.859-8s3.53-8 7.859-8c2.46 0 4.105 1.025 5.047 1.926l2.427-2.334C17.955 2.192 15.34 1 12.24 1 5.922 1 1 5.922 1 12s4.922 11 11.24 11c6.595 0 11-4.64 11-11.2 0-.756-.08-1.332-.18-1.8H12.24z" />
+            </svg>
+            Google
+          </button>
+          <button class="social-login-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
+            </svg>
+            Facebook
+          </button>
+        </div>
+
+        <div class="auth-divider">Or sign in with email</div>
+
+        <!-- SignIn Form with Floating Labels -->
+        <form id="signin-form" class="feedback-form" novalidate>
+          <div class="form-group floating-group">
+            <input type="email" id="email" class="form-control" placeholder=" " required>
+            <label for="email" class="floating-label">Email Address</label>
+            <span class="error-message" id="email-error"
+              style="display:none; color:var(--coral); font-size:12px; margin-top:4px;"></span>
+          </div>
+
+          <div class="form-group floating-group">
+            <div class="password-input-wrapper">
+              <input type="password" id="password" class="form-control" placeholder=" " required>
+              <label for="password" class="floating-label">Password</label>
+              <button class="password-toggle-btn" type="button" aria-label="Toggle password visibility">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" class="eye-icon">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <span class="error-message" id="password-error"
+              style="display:none; color:var(--coral); font-size:12px; margin-top:4px;"></span>
+          </div>
+
+          <div class="form-footer-controls">
+            <label class="remember-me-group">
+              <input type="checkbox" id="remember-me">
+              Remember me
+            </label>
+            <a href="#" class="forgot-password-link">Forgot password?</a>
+          </div>
+
+          <button class="btn btn-primary" type="submit" style="width:100%;">
+            Sign In &rarr;
+          </button>
+        </form>
+
+        <p class="auth-footer-link">
+          New to Uniself? <a href="signup.html">Create an account</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('signin-form');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const emailError = document.getElementById('email-error');
+      const passwordError = document.getElementById('password-error');
+      const passwordToggle = document.querySelector('.password-toggle-btn');
+      const eyeIcon = passwordToggle.querySelector('svg');
+
+      // 1. Dynamic Quote Carousel
+      const quotes = document.querySelectorAll('.auth-quote-item');
+      let activeIndex = 0;
+
+      setInterval(() => {
+        quotes[activeIndex].classList.remove('active');
+        activeIndex = (activeIndex + 1) % quotes.length;
+        quotes[activeIndex].classList.add('active');
+      }, 5000);
+
+      // 2. Password visibility toggle
+      passwordToggle.addEventListener('click', () => {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+
+        if (type === 'text') {
+          eyeIcon.innerHTML = `
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+            <line x1="1" y1="1" x2="23" y2="23" />
+          `;
+        } else {
+          eyeIcon.innerHTML = `
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          `;
+        }
+      });
+
+      // 3. Simple Form validation
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let isValid = true;
+
+        // Reset errors
+        emailError.style.display = 'none';
+        passwordError.style.display = 'none';
+        emailInput.style.borderColor = '';
+        passwordInput.style.borderColor = '';
+
+        // Validate Email
+        const emailVal = emailInput.value.trim();
+        if (emailVal === '') {
+          emailError.textContent = 'Email is required';
+          emailError.style.display = 'block';
+          emailInput.style.borderColor = 'var(--coral)';
+          isValid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          emailError.textContent = 'Please enter a valid email address';
+          emailError.style.display = 'block';
+          emailInput.style.borderColor = 'var(--coral)';
+          isValid = false;
+        }
+
+        // Validate Password
+        const passwordVal = passwordInput.value;
+        if (passwordVal === '') {
+          passwordError.textContent = 'Password is required';
+          passwordError.style.display = 'block';
+          passwordInput.style.borderColor = 'var(--coral)';
+          isValid = false;
+        }
+
+        if (isValid) {
+          form.querySelector('button[type="submit"]').innerHTML = 'Signing In...';
+          setTimeout(() => {
+            window.location.href = 'home.html';
+          }, 1000);
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

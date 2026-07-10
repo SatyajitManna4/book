@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — Uniself</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+
+  <div class="auth-container">
+    <!-- Left Sidebar: Brand & Dynamic Quote Carousel -->
+    <div class="auth-sidebar">
+      <a href="home.html" class="auth-logo">Uni<span class="dot">self</span></a>
+
+      <div class="auth-sidebar-content">
+        <div class="auth-quote-wrapper">
+          <div class="auth-quote-item active">
+            <blockquote class="auth-quote">
+              "Books are a uniquely portable magic."
+            </blockquote>
+            <cite class="auth-quote-author">— Stephen King</cite>
+          </div>
+          <div class="auth-quote-item">
+            <blockquote class="auth-quote">
+              "A room without books is like a body without a soul."
+            </blockquote>
+            <cite class="auth-quote-author">— Cicero</cite>
+          </div>
+          <div class="auth-quote-item">
+            <blockquote class="auth-quote">
+              "Reading is a conversation. All books talk. But a good book listens as well."
+            </blockquote>
+            <cite class="auth-quote-author">— Mark Haddon</cite>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-sidebar-footer">
+        <span>© 2026 Uniself Marketplace. All rights reserved.</span>
+      </div>
+    </div>
+
+    <!-- Right Content: Form -->
+    <div class="auth-content">
+      <div class="auth-form-card">
+        <h2>Create Account</h2>
+        <p class="subtitle">Join our curated shelf and start exploring today</p>
+
+        <!-- Social Sign Up -->
+        <div class="social-login-grid">
+          <button class="social-login-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.24 10.285V13.4h6.887c-.275 1.565-1.88 4.604-6.887 4.604-4.33 0-7.859-3.578-7.859-8s3.53-8 7.859-8c2.46 0 4.105 1.025 5.047 1.926l2.427-2.334C17.955 2.192 15.34 1 12.24 1 5.922 1 1 5.922 1 12s4.922 11 11.24 11c6.595 0 11-4.64 11-11.2 0-.756-.08-1.332-.18-1.8H12.24z"/>
+            </svg>
+            Google
+          </button>
+          <button class="social-login-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
+            </svg>
+            Facebook
+          </button>
+        </div>
+
+        <div class="auth-divider">Or sign up with email</div>
+
+        <!-- SignUp Form with Floating Labels -->
+        <form id="signup-form" class="feedback-form" novalidate>
+          <div class="form-group floating-group">
+            <input type="text" id="name" class="form-control" placeholder=" " required>
+            <label for="name" class="floating-label">Full Name</label>
+            <span class="error-message" id="name-error" style="display:none; color:var(--coral); font-size:12px; margin-top:4px;"></span>
+          </div>
+
+          <div class="form-group floating-group">
+            <input type="email" id="email" class="form-control" placeholder=" " required>
+            <label for="email" class="floating-label">Email Address</label>
+            <span class="error-message" id="email-error" style="display:none; color:var(--coral); font-size:12px; margin-top:4px;"></span>
+          </div>
+
+          <div class="form-group floating-group">
+            <div class="password-input-wrapper">
+              <input type="password" id="password" class="form-control" placeholder=" " required>
+              <label for="password" class="floating-label">Password</label>
+              <button class="password-toggle-btn" type="button" aria-label="Toggle password visibility">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-icon">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <!-- Strength Indicator -->
+            <div class="password-strength-meter">
+              <div class="meter-bar"><div class="meter-fill" id="strength-fill"></div></div>
+              <span class="meter-text" id="strength-text">Password strength</span>
+            </div>
+            <span class="error-message" id="password-error" style="display:none; color:var(--coral); font-size:12px; margin-top:4px;"></span>
+          </div>
+
+          <div class="form-group floating-group">
+            <div class="password-input-wrapper">
+              <input type="password" id="confirm-password" class="form-control" placeholder=" " required>
+              <label for="confirm-password" class="floating-label">Confirm Password</label>
+              <button class="password-toggle-btn-confirm" type="button" aria-label="Toggle password visibility" style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); border: none; background: none; color: #8e8778; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-icon-confirm">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <span class="error-message" id="confirm-password-error" style="display:none; color:var(--coral); font-size:12px; margin-top:4px;"></span>
+          </div>
+
+          <div class="form-footer-controls" style="justify-content: flex-start; margin-bottom: 28px;">
+            <label class="remember-me-group" style="font-size: 13px; line-height: 1.4;">
+              <input type="checkbox" id="agree-terms" required>
+              I agree to the <a href="#" class="forgot-password-link" style="font-weight: 700;">Terms of Service</a> and <a href="#" class="forgot-password-link" style="font-weight: 700;">Privacy Policy</a>
+            </label>
+          </div>
+
+          <button class="btn btn-primary" type="submit" style="width:100%;">
+            Sign Up &rarr;
+          </button>
+        </form>
+
+        <p class="auth-footer-link">
+          Already have an account? <a href="signin.html">Sign in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('signup-form');
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const confirmPasswordInput = document.getElementById('confirm-password');
+      const agreeTerms = document.getElementById('agree-terms');
+
+      const nameError = document.getElementById('name-error');
+      const emailError = document.getElementById('email-error');
+      const passwordError = document.getElementById('password-error');
+      const confirmPasswordError = document.getElementById('confirm-password-error');
+
+      const passwordToggle = document.querySelector('.password-toggle-btn');
+      const eyeIcon = passwordToggle.querySelector('svg');
+      const passwordToggleConfirm = document.querySelector('.password-toggle-btn-confirm');
+      const eyeIconConfirm = passwordToggleConfirm.querySelector('svg');
+
+      const strengthFill = document.getElementById('strength-fill');
+      const strengthText = document.getElementById('strength-text');
+
+      // 1. Dynamic Quote Carousel
+      const quotes = document.querySelectorAll('.auth-quote-item');
+      let activeIndex = 0;
+
+      setInterval(() => {
+        quotes[activeIndex].classList.remove('active');
+        activeIndex = (activeIndex + 1) % quotes.length;
+        quotes[activeIndex].classList.add('active');
+      }, 5000);
+
+      // 2. Password Strength Meter Logic
+      passwordInput.addEventListener('input', () => {
+        const val = passwordInput.value;
+        let score = 0;
+
+        if (val.length >= 6) score++;
+        if (val.length >= 10) score++;
+        if (/[A-Z]/.test(val)) score++;
+        if (/[0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
+
+        // Update UI
+        if (val === '') {
+          strengthFill.style.width = '0';
+          strengthFill.style.backgroundColor = 'transparent';
+          strengthText.textContent = 'Password strength';
+          strengthText.style.color = '#8e8778';
+        } else if (score <= 2) {
+          strengthFill.style.width = '33%';
+          strengthFill.style.backgroundColor = 'var(--coral)';
+          strengthText.textContent = 'Weak Password';
+          strengthText.style.color = 'var(--coral)';
+        } else if (score <= 4) {
+          strengthFill.style.width = '66%';
+          strengthFill.style.backgroundColor = 'var(--gold-deep)';
+          strengthText.textContent = 'Good Password';
+          strengthText.style.color = 'var(--gold-deep)';
+        } else {
+          strengthFill.style.width = '100%';
+          strengthFill.style.backgroundColor = 'var(--emerald)';
+          strengthText.textContent = 'Strong Password';
+          strengthText.style.color = 'var(--emerald)';
+        }
+      });
+
+      // 3. Password visibility toggle
+      passwordToggle.addEventListener('click', () => {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        
+        if (type === 'text') {
+          eyeIcon.innerHTML = `
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+            <line x1="1" y1="1" x2="23" y2="23" />
+          `;
+        } else {
+          eyeIcon.innerHTML = `
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          `;
+        }
+      });
+
+      // 4. Confirm Password visibility toggle
+      passwordToggleConfirm.addEventListener('click', () => {
+        const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        confirmPasswordInput.setAttribute('type', type);
+        
+        if (type === 'text') {
+          eyeIconConfirm.innerHTML = `
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+            <line x1="1" y1="1" x2="23" y2="23" />
+          `;
+        } else {
+          eyeIconConfirm.innerHTML = `
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          `;
+        }
+      });
+
+      // 5. Simple Form validation
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let isValid = true;
+
+        // Reset errors
+        nameError.style.display = 'none';
+        emailError.style.display = 'none';
+        passwordError.style.display = 'none';
+        confirmPasswordError.style.display = 'none';
+
+        nameInput.style.borderColor = '';
+        emailInput.style.borderColor = '';
+        passwordInput.style.borderColor = '';
+        confirmPasswordInput.style.borderColor = '';
+
+        // Validate Name
+        if (nameInput.value.trim() === '') {
+          nameError.textContent = 'Name is required';
+          nameError.style.display = 'block';
+          nameInput.style.borderColor = 'var(--coral)';
+          isValid = false;
+        }
+
+        // Validate Email
+        const emailVal = emailInput.value.trim();
+        if (emailVal === '') {
+          emailError.textContent = 'Email is required';
+          emailError.style.display = 'block';
+          emailInput.style.borderColor = 'var(--coral)';
+          isValid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          emailError.textContent = 'Please enter a valid email address';
+          emailError.style.display = 'block';
+          emailInput.style.borderColor = 'var(--coral)';
+          isValid = false;
+        }
+
+        // Validate Password
+        const passwordVal = passwordInput.value;
+        if (passwordVal === '') {
+          passwordError.textContent = 'Password is required';
+          passwordError.style.display = 'block';
+          passwordInput.style.borderColor = 'var(--coral)';
+          isValid = false;
+        } else if (passwordVal.length < 6) {
+          passwordError.textContent = 'Password must be at least 6 characters';
+          passwordError.style.display = 'block';
+          passwordInput.style.borderColor = 'var(--coral)';
+          isValid = false;
+        }
+
+        // Validate Confirm Password
+        const confirmPasswordVal = confirmPasswordInput.value;
+        if (confirmPasswordVal === '') {
+          confirmPasswordError.textContent = 'Confirm password is required';
+          confirmPasswordError.style.display = 'block';
+          confirmPasswordInput.style.borderColor = 'var(--coral)';
+          isValid = false;
+        } else if (passwordVal !== confirmPasswordVal) {
+          confirmPasswordError.textContent = 'Passwords do not match';
+          confirmPasswordError.style.display = 'block';
+          confirmPasswordInput.style.borderColor = 'var(--coral)';
+          isValid = false;
+        }
+
+        // Validate Terms Checkbox
+        if (!agreeTerms.checked) {
+          alert('You must agree to the Terms of Service and Privacy Policy');
+          isValid = false;
+        }
+
+        if (isValid) {
+          form.querySelector('button[type="submit"]').innerHTML = 'Creating Account...';
+          setTimeout(() => {
+            window.location.href = 'home.html';
+          }, 1000);
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
