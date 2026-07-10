@@ -3438,15 +3438,28 @@ textarea.form-control {
 /* =========================================================
    HERO SCROLLING TICKER
    ========================================================= */
+.hero-ticker-section {
+  background: linear-gradient(180deg, var(--ink) 0%, #15110a 100%);
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 50px;
+}
+
 .hero-ticker-container {
   width: 100%;
   overflow: hidden;
-  background: linear-gradient(90deg, #0d1e16 0%, #152d21 50%, #0d1e16 100%);
-  border-top: 2px solid var(--gold);
-  border-bottom: 2px solid var(--gold);
-  padding: 30px 0;
+  background: rgba(198, 138, 53, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 2px solid #c68a35;
+  border-bottom: 2px solid #c68a35;
+  box-shadow: 
+    inset 0 10px 30px rgba(198, 138, 53, 0.08), 
+    inset 0 -10px 30px rgba(198, 138, 53, 0.08), 
+    0 12px 36px rgba(0, 0, 0, 0.35);
+  padding: 40px 0;
   position: relative;
-  margin-top: 40px;
+  margin-top: 10px;
   display: flex;
 }
 
@@ -3457,27 +3470,31 @@ textarea.form-control {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 150px;
+  width: 200px;
   pointer-events: none;
-  z-index: 2;
+  z-index: 5;
 }
 
 .hero-ticker-container::before {
   left: 0;
-  background: linear-gradient(90deg, var(--ink) 0%, transparent 100%);
+  background: linear-gradient(90deg, #15110a 0%, transparent 100%);
 }
 
 .hero-ticker-container::after {
   right: 0;
-  background: linear-gradient(-90deg, var(--ink) 0%, transparent 100%);
+  background: linear-gradient(-90deg, #15110a 0%, transparent 100%);
 }
 
 .hero-ticker-track {
   display: flex;
   width: max-content;
-  gap: 40px;
   animation: ticker-scroll-left 40s linear infinite;
-  padding-left: 20px;
+}
+
+.ticker-inner {
+  display: flex;
+  gap: 50px;
+  padding-right: 50px;
 }
 
 /* Pause animation on hover for interactive feel */
@@ -3495,26 +3512,34 @@ textarea.form-control {
 }
 
 .ticker-book-cover {
-  width: 130px;
-  height: 195px;
-  border-radius: 4px 8px 8px 4px;
+  width: 140px;
+  height: 210px;
+  border-radius: 3px 8px 8px 3px;
   background-size: cover;
   background-position: center;
   position: relative;
-  box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+  box-shadow: 
+    -3px 0 0 rgba(0, 0, 0, 0.25) inset,
+    3px 6px 15px rgba(0, 0, 0, 0.45);
   overflow: hidden;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 12px;
-  transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s;
+  padding: 16px 14px;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease;
   cursor: pointer;
 }
 
+/* 3D rotate with Ochre Gold hover glow shadow! */
 .ticker-book-cover:hover {
-  transform: translateY(-8px) scale(1.05);
-  box-shadow: 0 12px 24px rgba(0,0,0,0.6), 0 0 12px rgba(232, 163, 61, 0.4);
+  transform: translateY(-12px) rotateY(-16deg) scale(1.05);
+  box-shadow: 
+    -3px 0 0 rgba(0, 0, 0, 0.25) inset,
+    14px 18px 28px rgba(0, 0, 0, 0.55),
+    0 0 20px rgba(198, 138, 53, 0.35);
 }
 
 .ticker-book-cover .genre-tag {
@@ -3523,27 +3548,30 @@ textarea.form-control {
   font-size: 8px;
   text-transform: uppercase;
   letter-spacing: .06em;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.18);
   color: var(--white);
-  padding: 2px 6px;
-  border-radius: 3px;
+  padding: 3px 7px;
+  border-radius: 4px;
   margin-bottom: auto;
   z-index: 2;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .ticker-book-cover .cover-title {
   font-family: var(--font-display);
   font-weight: 600;
   color: var(--white);
-  font-size: 12px;
-  line-height: 1.2;
+  font-size: 13px;
+  line-height: 1.25;
   z-index: 2;
 }
 
 .ticker-book-cover .cover-author {
-  font-size: 9.5px;
-  color: rgba(255, 255, 255, 0.75);
-  margin-top: 2px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 3px;
   z-index: 2;
 }
 
@@ -3552,25 +3580,31 @@ textarea.form-control {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 4px;
-  background: rgba(0, 0, 0, 0.25);
+  width: 5px;
+  background: rgba(0, 0, 0, 0.3);
   border-right: 1px solid rgba(255, 255, 255, 0.08);
   z-index: 2;
 }
 
 .ticker-book-cover .cover-title-rule {
-  width: 20px;
+  width: 25px;
   height: 1.5px;
-  background: var(--gold);
-  margin-bottom: 4px;
+  background: #c68a35; /* Ochre Gold Rule */
+  margin-bottom: 6px;
   z-index: 2;
 }
 
 .ticker-book-cover .shine {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, transparent 45%, transparent 100%);
   z-index: 1;
+  transform: translateX(-100%);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ticker-book-cover:hover .shine {
+  transform: translateX(100%);
 }
 
 .ticker-book-cover::before {
@@ -3578,7 +3612,7 @@ textarea.form-control {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.4;
+  opacity: 0.35;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.3'/%3E%3C/svg%3E");
   z-index: 0;
@@ -3589,6 +3623,332 @@ textarea.form-control {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(200deg, rgba(255, 255, 255, 0.16) 0%, transparent 30%, rgba(0, 0, 0, 0.22) 100%);
+  background: linear-gradient(200deg, rgba(255, 255, 255, 0.12) 0%, transparent 35%, rgba(0, 0, 0, 0.25) 100%);
   z-index: 0;
+}
+
+/* Ticker Header & Badges for Aesthetic Types */
+.ticker-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 50px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+
+.ticker-header span:first-child {
+  color: #c68a35; /* Ochre Gold header */
+  font-weight: 700;
+}
+
+.ticker-header-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.3s ease;
+}
+
+.ticker-header-type:hover {
+  color: var(--white);
+}
+
+.ticker-header-type .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.ticker-header-type .dot.coral { background: var(--coral); box-shadow: 0 0 8px var(--coral); }
+.ticker-header-type .dot.gold { background: #c68a35; box-shadow: 0 0 8px #c68a35; } /* Ochre Gold dot */
+.ticker-header-type .dot.emerald { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+.ticker-header-type .dot.light { background: rgba(255, 255, 255, 0.7); box-shadow: 0 0 8px rgba(255, 255, 255, 0.7); }
+
+/* Ticker Arrow Buttons */
+.ticker-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(21, 17, 10, 0.85); /* Deep midnight ochre backdrop */
+  border: 1px solid rgba(198, 138, 53, 0.35); /* Ochre Gold border border */
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.3s, border-color 0.3s, transform 0.3s, color 0.3s;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+  padding: 0;
+}
+
+.ticker-arrow:hover {
+  background: #c68a35; /* Ochre Gold Fill */
+  border-color: #c68a35;
+  color: #120f0a; /* Dark text contrast */
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 0 15px rgba(198, 138, 53, 0.4);
+}
+
+.ticker-arrow:focus-visible {
+  outline: 2px solid #c68a35;
+  outline-offset: 3px;
+}
+
+.ticker-arrow.prev {
+  left: 24px;
+}
+
+.ticker-arrow.next {
+  right: 24px;
+}
+
+.ticker-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* =========================================================
+   CUSTOMER REVIEWS (TESTIMONIALS) SECTION
+   ========================================================= */
+.reviews-section {
+  background: #FAF6EF; /* Matches body warm paper color */
+  position: relative;
+  overflow: hidden;
+  padding: 90px 0 20px 0;
+  border-top: 1px solid rgba(22, 33, 61, 0.06);
+}
+
+.newsletter-section {
+  padding-top: 20px !important;
+}
+
+.reviews-slider-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 10px 0 30px 0;
+}
+
+.reviews-track-wrapper {
+  overflow: hidden;
+  width: 100%;
+}
+
+.reviews-track {
+  display: flex;
+  gap: 30px;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  width: 100%;
+}
+
+.review-card {
+  background: var(--white);
+  border: 1px solid rgba(22, 33, 61, 0.06);
+  border-radius: 12px;
+  padding: 30px;
+  min-width: calc((100% - 60px) / 3); /* 3 cards on desktop */
+  box-sizing: border-box;
+  box-shadow: 0 8px 24px rgba(22, 33, 61, 0.02);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Responsive review card columns */
+@media (max-width: 1024px) {
+  .review-card {
+    min-width: calc((100% - 30px) / 2); /* 2 cards on tablet */
+  }
+}
+@media (max-width: 768px) {
+  .review-card {
+    min-width: 100%; /* 1 card on mobile */
+  }
+}
+
+.review-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(22, 33, 61, 0.06);
+  border-color: rgba(198, 138, 53, 0.3); /* Ochre Gold border highlight */
+}
+
+.review-user-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.review-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(22, 33, 61, 0.05);
+}
+
+.review-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.review-user-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.review-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+.review-verified-badge svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 3;
+}
+
+.review-stars {
+  display: flex;
+  gap: 3px;
+  color: #c68a35; /* Ochre Gold stars */
+}
+
+.review-stars svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.review-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.review-title {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.review-text {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(22, 33, 61, 0.7);
+}
+
+.review-book-tag {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(22, 33, 61, 0.5);
+  background: rgba(22, 33, 61, 0.03);
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  margin-top: auto; /* Push tags to card base */
+}
+
+.review-book-tag:hover {
+  background: rgba(198, 138, 53, 0.1);
+  color: #c68a35;
+}
+
+.review-book-tag svg {
+  width: 11px;
+  height: 11px;
+  stroke: currentColor;
+}
+
+/* Review Carousel Controls */
+.reviews-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.reviews-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.reviews-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(22, 33, 61, 0.15);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.reviews-dot.active {
+  background: #c68a35; /* Ochre Gold dot indicator */
+  transform: scale(1.25);
+}
+
+.reviews-arrows {
+  display: flex;
+  gap: 12px;
+}
+
+.reviews-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 1px solid rgba(22, 33, 61, 0.08);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(22, 33, 61, 0.03);
+  padding: 0;
+}
+
+.reviews-arrow:hover:not(:disabled) {
+  background: #c68a35;
+  border-color: #c68a35;
+  color: var(--white);
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(198, 138, 53, 0.25);
+}
+
+.reviews-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.reviews-arrow svg {
+  width: 18px;
+  height: 18px;
 }
