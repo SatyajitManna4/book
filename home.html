@@ -214,11 +214,15 @@
           </ul>
         </li>
         <li>
-          <a href="#">Magazines</a>
+          <a href="#magazines">Magazines</a>
           <ul class="dropdown-menu">
-            <li><a href="#">Weekly Affairs</a></li>
-            <li><a href="#">Food & Culture</a></li>
-            <li><a href="#">Science & Technology</a></li>
+            <li><a href="#magazines" class="spine-mag-link" data-filter="news">News & Current Affairs</a></li>
+            <li><a href="#magazines" class="spine-mag-link" data-filter="business">Business & Finance</a></li>
+            <li><a href="#magazines" class="spine-mag-link" data-filter="lifestyle">Lifestyle & Fashion</a></li>
+            <li><a href="#magazines" class="spine-mag-link" data-filter="gk">GK & Exams</a></li>
+            <li><a href="#magazines" class="spine-mag-link" data-filter="woman">Woman & Family</a></li>
+            <li><a href="#magazines" class="spine-mag-link" data-filter="children">Children & Teens</a></li>
+            <li><a href="#magazines" class="spine-mag-link" data-filter="niche">Specialised & Niche</a></li>
           </ul>
         </li>
       </ul>
@@ -1217,44 +1221,144 @@
     <!-- MAGAZINES -->
     <section class="mag-section" id="magazines">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" style="margin-bottom: 20px;">
           <div>
             <p class="eyebrow">Digital newsstand</p>
             <h2>Magazines — read the latest issue</h2>
           </div>
-          <a href="#" class="view-all">Browse newsstand →</a>
+          <a href="#" class="view-all">Browse newsstand &rarr;</a>
         </div>
+
+        <!-- Interactive Category Filter Chips -->
+        <div class="mag-filters-container">
+          <button class="mag-filter-btn active" data-filter="all">All Categories</button>
+          <button class="mag-filter-btn" data-filter="news">News & Current Affairs</button>
+          <button class="mag-filter-btn" data-filter="business">Business & Finance</button>
+          <button class="mag-filter-btn" data-filter="lifestyle">Lifestyle & Fashion</button>
+          <button class="mag-filter-btn" data-filter="gk">GK & Exams</button>
+          <button class="mag-filter-btn" data-filter="woman">Woman & Family</button>
+          <button class="mag-filter-btn" data-filter="children">Children & Teens</button>
+          <button class="mag-filter-btn" data-filter="niche">Specialised & Niche</button>
+        </div>
+
         <div class="mag-grid">
-          <a href="#" class="mag-card m1"
-            style="background: linear-gradient(180deg, rgba(22, 33, 61, 0.3) 0%, rgba(22, 33, 61, 0.8) 100%), url('https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
-            <div class="shine"></div><span class="issue">Issue 214 · Weekly</span>
-            <div><span class="preview-pill">Preview 6 pages free</span>
+          <!-- News & Current Affairs -->
+          <a href="#" class="mag-card m1" data-id="current-affair" data-categories="news"
+            style="background: linear-gradient(180deg, rgba(22, 33, 61, 0.3) 0%, rgba(22, 33, 61, 0.85) 100%), url('https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
+            <div class="shine"></div><span class="issue">Issue 214 &middot; Weekly</span>
+            <div><span class="preview-pill mag-preview-trigger" data-id="current-affair">Preview 6 pages free</span>
               <div class="mag-title">The Current Affair</div>
               <div class="mag-sub">Politics & policy, unpacked</div>
             </div>
           </a>
-          <a href="#" class="mag-card m2"
-            style="background: linear-gradient(180deg, rgba(22, 33, 61, 0.3) 0%, rgba(22, 33, 61, 0.8) 100%), url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
-            <div class="shine"></div><span class="issue">Issue 88 · Monthly</span>
-            <div><span class="preview-pill">Preview 6 pages free</span>
+
+          <!-- Specialised & Niche (Food/Farming) -->
+          <a href="#" class="mag-card m2" data-id="field-table" data-categories="niche"
+            style="background: linear-gradient(180deg, rgba(22, 33, 61, 0.3) 0%, rgba(22, 33, 61, 0.85) 100%), url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
+            <div class="shine"></div><span class="issue">Issue 88 &middot; Monthly</span>
+            <div><span class="preview-pill mag-preview-trigger" data-id="field-table">Preview 6 pages free</span>
               <div class="mag-title">Field & Table</div>
               <div class="mag-sub">Food, farming, and flavour</div>
             </div>
           </a>
-          <a href="#" class="mag-card m3"
-            style="background: linear-gradient(180deg, rgba(22, 33, 61, 0.3) 0%, rgba(22, 33, 61, 0.8) 100%), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
-            <div class="shine"></div><span class="issue">Issue 41 · Quarterly</span>
-            <div><span class="preview-pill">Preview 6 pages free</span>
+
+          <!-- Lifestyle & Fashion (Travel/Design) -->
+          <a href="#" class="mag-card m3" data-id="northbound" data-categories="lifestyle"
+            style="background: linear-gradient(180deg, rgba(22, 33, 61, 0.3) 0%, rgba(22, 33, 61, 0.85) 100%), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
+            <div class="shine"></div><span class="issue">Issue 41 &middot; Quarterly</span>
+            <div><span class="preview-pill mag-preview-trigger" data-id="northbound">Preview 6 pages free</span>
               <div class="mag-title">Northbound</div>
               <div class="mag-sub">Travel & design</div>
             </div>
           </a>
-          <a href="#" class="mag-card m4"
-            style="background: linear-gradient(180deg, rgba(22, 33, 61, 0.3) 0%, rgba(22, 33, 61, 0.8) 100%), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
-            <div class="shine"></div><span class="issue">Issue 156 · Monthly</span>
-            <div><span class="preview-pill">Preview 6 pages free</span>
+
+          <!-- Business, Finance & Industry -->
+          <a href="#" class="mag-card m4" data-id="ledger-weekly" data-categories="business"
+            style="background: linear-gradient(180deg, rgba(22, 33, 61, 0.3) 0%, rgba(22, 33, 61, 0.85) 100%), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
+            <div class="shine"></div><span class="issue">Issue 156 &middot; Monthly</span>
+            <div><span class="preview-pill mag-preview-trigger" data-id="ledger-weekly">Preview 6 pages free</span>
               <div class="mag-title">Ledger Weekly</div>
               <div class="mag-sub">Markets & money</div>
+            </div>
+          </a>
+
+          <!-- Lifestyle & Fashion -->
+          <a href="#" class="mag-card" data-id="vogueish" data-categories="lifestyle"
+            style="background: linear-gradient(180deg, rgba(236, 72, 153, 0.25) 0%, rgba(131, 24, 67, 0.85) 100%), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
+            <div class="shine"></div><span class="issue">Issue 480 &middot; Monthly</span>
+            <div><span class="preview-pill mag-preview-trigger" data-id="vogueish">Preview 6 pages free</span>
+              <div class="mag-title">Vogueish</div>
+              <div class="mag-sub">The fabric of modern style</div>
+            </div>
+          </a>
+
+          <!-- Business & Finance -->
+          <a href="#" class="mag-card" data-id="founders-co" data-categories="business"
+            style="background: linear-gradient(180deg, rgba(99, 102, 241, 0.25) 0%, rgba(49, 46, 129, 0.85) 100%), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
+            <div class="shine"></div><span class="issue">Issue 14 &middot; Bimonthly</span>
+            <div><span class="preview-pill mag-preview-trigger" data-id="founders-co">Preview 6 pages free</span>
+              <div class="mag-title">Founders & Co.</div>
+              <div class="mag-sub">Inside the minds of disruptors</div>
+            </div>
+          </a>
+
+          <!-- GK & Competitive Exams -->
+          <a href="#" class="mag-card" data-id="quest" data-categories="gk"
+            style="background: linear-gradient(180deg, rgba(6, 182, 212, 0.25) 0%, rgba(8, 51, 68, 0.85) 100%), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
+            <div class="shine"></div><span class="issue">Issue 84 &middot; Monthly</span>
+            <div><span class="preview-pill mag-preview-trigger" data-id="quest">Preview 6 pages free</span>
+              <div class="mag-title">Quest</div>
+              <div class="mag-sub">Science, history, and trivia</div>
+            </div>
+          </a>
+
+          <!-- Woman & Family -->
+          <a href="#" class="mag-card" data-id="matriarch" data-categories="woman"
+            style="background: linear-gradient(180deg, rgba(244, 63, 94, 0.25) 0%, rgba(76, 5, 25, 0.85) 100%), url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
+            <div class="shine"></div><span class="issue">Issue 12 &middot; Quarterly</span>
+            <div><span class="preview-pill mag-preview-trigger" data-id="matriarch">Preview 6 pages free</span>
+              <div class="mag-title">Matriarch</div>
+              <div class="mag-sub">Modern motherhood & career</div>
+            </div>
+          </a>
+
+          <!-- Children & Teens -->
+          <a href="#" class="mag-card" data-id="sprout" data-categories="children"
+            style="background: linear-gradient(180deg, rgba(16, 185, 129, 0.25) 0%, rgba(6, 78, 59, 0.85) 100%), url('https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
+            <div class="shine"></div><span class="issue">Issue 18 &middot; Monthly</span>
+            <div><span class="preview-pill mag-preview-trigger" data-id="sprout">Preview 6 pages free</span>
+              <div class="mag-title">Sprout</div>
+              <div class="mag-sub">Stories & science for kids</div>
+            </div>
+          </a>
+
+          <!-- Specialised & Niche (Science) -->
+          <a href="#" class="mag-card" data-id="aether" data-categories="niche"
+            style="background: linear-gradient(180deg, rgba(139, 92, 246, 0.25) 0%, rgba(46, 16, 101, 0.85) 100%), url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
+            <div class="shine"></div><span class="issue">Issue 8 &middot; Quarterly</span>
+            <div><span class="preview-pill mag-preview-trigger" data-id="aether">Preview 6 pages free</span>
+              <div class="mag-title">Aether</div>
+              <div class="mag-sub">Astrophysics & deep cosmos</div>
+            </div>
+          </a>
+
+          <!-- Specialised & Niche (Sports) -->
+          <a href="#" class="mag-card" data-id="pitch-track" data-categories="niche"
+            style="background: linear-gradient(180deg, rgba(59, 130, 246, 0.25) 0%, rgba(30, 58, 138, 0.85) 100%), url('https://images.unsplash.com/photo-1502224562085-639556652f33?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
+            <div class="shine"></div><span class="issue">Issue 45 &middot; Bimonthly</span>
+            <div><span class="preview-pill mag-preview-trigger" data-id="pitch-track">Preview 6 pages free</span>
+              <div class="mag-title">Pitch & Track</div>
+              <div class="mag-sub">Athletes & sport culture</div>
+            </div>
+          </a>
+
+          <!-- Specialised & Niche (Regional Literature) -->
+          <a href="#" class="mag-card" data-id="the-regionalist" data-categories="niche"
+            style="background: linear-gradient(180deg, rgba(217, 119, 6, 0.25) 0%, rgba(120, 53, 15, 0.85) 100%), url('https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
+            <div class="shine"></div><span class="issue">Issue 32 &middot; Quarterly</span>
+            <div><span class="preview-pill mag-preview-trigger" data-id="the-regionalist">Preview 6 pages free</span>
+              <div class="mag-title">The Regionalist</div>
+              <div class="mag-sub">Vernacular literature & essays</div>
             </div>
           </a>
         </div>
@@ -1667,6 +1771,84 @@
     </div>
   </footer>
 
+  <!-- MAGAZINE PREVIEW MODAL -->
+  <div id="mag-preview-modal" class="mag-modal" aria-hidden="true" role="dialog" aria-labelledby="modal-mag-title">
+    <div class="mag-modal-backdrop"></div>
+    <div class="mag-modal-container">
+      <button class="mag-modal-close" aria-label="Close Preview">&times;</button>
+      
+      <div class="mag-modal-content">
+        <!-- Left Side: Interactive Magazine Spread -->
+        <div class="mag-modal-reader">
+          <div class="mag-page-spread">
+            <!-- Left Page -->
+            <div class="mag-page mag-page-left">
+              <div class="mag-page-num font-mono">Page 1</div>
+              <div class="mag-page-inner" id="mag-left-page-content">
+                <!-- Content injected dynamically -->
+              </div>
+            </div>
+            <!-- Right Page -->
+            <div class="mag-page mag-page-right">
+              <div class="mag-page-num font-mono">Page 2</div>
+              <div class="mag-page-inner" id="mag-right-page-content">
+                <!-- Content injected dynamically -->
+              </div>
+            </div>
+          </div>
+          
+          <!-- Reader Navigation -->
+          <div class="mag-reader-nav">
+            <button class="mag-nav-btn prev" id="mag-prev-spread-btn" aria-label="Previous page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <span class="mag-page-indicator font-mono" id="mag-page-num-indicator">Spread 1 of 3 (Pages 1-2)</span>
+            <button class="mag-nav-btn next" id="mag-next-spread-btn" aria-label="Next page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Right Side: Details & Action Panel -->
+        <div class="mag-modal-sidebar">
+          <div>
+            <span class="mag-sidebar-category font-mono">DIGITAL NEWSSTAND</span>
+            <h3 id="modal-mag-title" class="font-display">Magazine Title</h3>
+            <p class="mag-sidebar-issue font-mono" id="modal-mag-issue">Issue 214 &middot; Weekly</p>
+            <div class="mag-sidebar-desc" id="modal-mag-desc">
+              This digital issue covers exclusive features, columns, and high-impact investigative photography from around the globe. Enjoy unlimited reading access on any device.
+            </div>
+            
+            <div class="mag-sidebar-features">
+              <h4>In this issue:</h4>
+              <ul class="mag-features-list" id="modal-mag-features-list">
+                <!-- Dynamically populated -->
+              </ul>
+            </div>
+          </div>
+          
+          <div>
+            <div class="mag-sidebar-pricing">
+              <div class="price-row">
+                <span class="price-label font-body">Single Issue</span>
+                <span class="price-value font-mono" id="modal-mag-price-single">$4.99</span>
+              </div>
+              <div class="price-row">
+                <span class="price-label font-body">Annual Subscription</span>
+                <span class="price-value font-mono" id="modal-mag-price-annual">$39.99<span class="price-save">Save 33%</span></span>
+              </div>
+            </div>
+            
+            <div class="mag-sidebar-actions">
+              <button class="btn btn-primary w-full">Subscribe Now</button>
+              <button class="btn btn-outline w-full" style="color: var(--white); border-color: rgba(255,255,255,0.15);">Add Single Issue to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="wishlist.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -1861,6 +2043,930 @@
       // Initial Setup
       setupDots();
       updateSlider();
+    });
+  </script>
+
+  <!-- MAGAZINE EXPLORER AND PREVIEW MODAL SCRIPT -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. FILTERING SYSTEM
+      const filterBtns = document.querySelectorAll('.mag-filter-btn');
+      const magGrid = document.querySelector('.mag-grid');
+      const magCards = document.querySelectorAll('.mag-card');
+
+      if (filterBtns.length && magCards.length) {
+        filterBtns.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const filter = btn.getAttribute('data-filter');
+
+            // Set active state on button
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            filterMagazines(filter);
+          });
+        });
+      }
+
+      function filterMagazines(filter) {
+        magCards.forEach(card => {
+          const cardCategories = card.getAttribute('data-categories').split(' ');
+          
+          if (filter === 'all' || cardCategories.includes(filter)) {
+            // Animate in
+            card.classList.remove('hidden');
+            // Force reflow
+            card.offsetHeight;
+            card.classList.remove('fade-out');
+            card.classList.add('fade-in');
+            setTimeout(() => {
+              card.classList.remove('fade-in');
+            }, 300);
+          } else {
+            // Animate out
+            card.classList.add('fade-out');
+            setTimeout(() => {
+              if (card.classList.contains('fade-out')) {
+                card.classList.add('hidden');
+                card.classList.remove('fade-out');
+              }
+            }, 300);
+          }
+        });
+      }
+
+      // 2. HEADER SPINE NAV DROPDOWN INTEGRATION
+      const spineMagLinks = document.querySelectorAll('.spine-mag-link');
+      spineMagLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          const filter = link.getAttribute('data-filter');
+          const targetBtn = document.querySelector(`.mag-filter-btn[data-filter="${filter}"]`);
+          
+          if (targetBtn) {
+            targetBtn.click();
+          }
+          
+          // Smooth scroll to magazines section
+          const targetSection = document.getElementById('magazines');
+          if (targetSection) {
+            e.preventDefault();
+            targetSection.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      // 3. PREVIEW MODAL SYSTEM DATA
+      const magazineData = {
+        'current-affair': {
+          title: 'The Current Affair',
+          issue: 'Issue 214 &middot; Weekly',
+          category: 'News & Current Affairs',
+          desc: 'Our flagship political journal brings investigative field reports and balanced analysis. This issue unpacks policy gridlocks, emerging voting blocs, and climate milestones.',
+          features: [
+            '<strong>Cover Story:</strong> The Democracy Question &mdash; a worldwide review.',
+            '<strong>Global Briefing:</strong> Paris and New Delhi diplomatic circles.',
+            '<strong>Economic Watch:</strong> Carbon taxation effects on supply chains.'
+          ],
+          priceSingle: '$4.99',
+          priceAnnual: '$39.99',
+          spreads: [
+            {
+              left: `
+                <div class="mag-spread-subtitle">Cover Story</div>
+                <div class="mag-spread-title">The Democracy Question</div>
+                <p class="mag-spread-text columns">As democratic systems around the globe navigate a series of unprecedented electoral cycles, analysts are noticing a shifting voter architecture. Parties are dissolving into coalitions, and policy compromises are driving grassroots realignments. From local councils to federal legislation, the conversation is returning to foundational governance concepts.</p>
+              `,
+              right: `
+                <div class="mag-spread-photo" style="background-image: url('https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&q=80&w=400');">
+                  <div class="mag-spread-photo-caption">Demonstrations and dialogue: A visual essay on modern governance structures in metropolitan centers.</div>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Diplomacy Row</div>
+                <div class="mag-spread-title">The Paris & New Delhi Corridors</div>
+                <p class="mag-spread-text">A bilateral trade dialogue holds the potential to reshape pharmaceutical supply chains between Europe and South Asia. Leaders are working behind closed doors to align technical and safety standards, seeking to minimize custom hold-ups while keeping intellectual property rights protected.</p>
+                <div class="mag-spread-quote">"Aligning standards isn't a regulatory chore &mdash; it is the new backbone of international trade."</div>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Interview</div>
+                <div class="mag-spread-title">Senator Sarah Lin on Climate Targets</div>
+                <p class="mag-spread-text">In a candid conversation, the climate policy chairperson shares her views on legislative delays. "We cannot afford gridlock. When carbon indices climb, they don't stop for partisan debates. The framework we pass today dictates industrial performance for the next three decades."</p>
+                <div class="mag-spread-feature-box">
+                  <div class="mag-spread-feature-title">KEY DATAPOINTS</div>
+                  <p class="mag-spread-text" style="font-size: 8.5px; margin-bottom: 0;">Global carbon reduction target is currently 42% below 2010 levels by 2030. Current policy trajectories project a 28% gap, demanding rapid compliance adjustments.</p>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Economic Watch</div>
+                <div class="mag-spread-title">Taxing the Sky</div>
+                <p class="mag-spread-text columns">Carbon taxation frameworks are moving from theoretical panels to physical border adjustments. Supply chain managers are scrambling to calculate the cumulative emission footprints of complex consumer goods. Products moving across continents may soon face variable border levies proportional to their manufacturing carbon intensity, redefining cost margins.</p>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Quotes of Note</div>
+                <div class="mag-spread-quote" style="font-size: 15px; border-left-color: var(--emerald);">"Justice is never finished, it's a daily practice."</div>
+                <p class="mag-spread-text" style="margin-top: 16px;">— Dr. Marcus Vance, leading social anthropologist, speaking at the Geneva Summit on civic engagement and legal access.</p>
+                <div style="margin-top: 24px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 12px; font-size: 8.5px; color: #6b7280; font-family: var(--font-mono);">THE CURRENT AFFAIR &middot; ARCHIVE INDEX 214</div>
+              `
+            }
+          ]
+        },
+        'field-table': {
+          title: 'Field & Table',
+          issue: 'Issue 88 &middot; Monthly',
+          category: 'Specialised & Niche Interests',
+          desc: 'Celebrating small-scale farming, seasonal cooking, and regional flavors. Inside this issue: heritage grains revival, artisanal sourdough techniques, and profiles of vertical dairy operations.',
+          features: [
+            '<strong>Sourdough Mastery:</strong> Wild yeasts and hydration balances.',
+            '<strong>Farmer Profile:</strong> Vertical dairy farms in the Netherlands.',
+            '<strong>Seasonal Kitchen:</strong> Autumn harvest roots and braises.'
+          ],
+          priceSingle: '$5.50',
+          priceAnnual: '$45.00',
+          spreads: [
+            {
+              left: `
+                <div class="mag-spread-subtitle">Grains Revival</div>
+                <div class="mag-spread-title">The Heritage Loaf</div>
+                <p class="mag-spread-text columns">Artisanal bakers are turning away from high-yield hybridized wheats, seeking out ancient landrace varieties like Einkorn, Emmer, and Spelt. These grains carry deep nuttiness and complex mineral profiles, demanding slower fermentations and highly delicate handling in the bakehouse.</p>
+              `,
+              right: `
+                <div class="mag-spread-photo" style="background-image: url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&q=80&w=400');">
+                  <div class="mag-spread-photo-caption">Baking hearth: Pure flour, mineral salt, and wild cultures rising under high moisture.</div>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Dutch Innovation</div>
+                <div class="mag-spread-title">Vertical Meadows</div>
+                <p class="mag-spread-text">In Rotterdam, engineers are building floating, multi-tier dairy houses to maximize urban dairy efficiency. Utilizing rainwater collection and hydroponic fodder cultivation, these micro-dairies supply fresh milk directly to city retail within a 2-kilometer radius.</p>
+                <div class="mag-spread-quote">"We are bringing the pasture to the harbor, skipping long shipping links entirely."</div>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Seasonal Recipe</div>
+                <div class="mag-spread-title">Charred Leeks & Hazelnut Butter</div>
+                <p class="mag-spread-text">Clean and split leeks lengthwise. Char directly over embers until outer skins blacken. Peel back outer layers to reveal sweet, steamed hearts. Drizzle with toasted hazelnut brown butter, lemon squeeze, and flaky sea salt.</p>
+                <div class="mag-spread-feature-box" style="border-left-color: var(--gold);">
+                  <div class="mag-spread-feature-title" style="color: var(--gold-deep);">PANTRY TIP</div>
+                  <p class="mag-spread-text" style="font-size: 8.5px; margin-bottom: 0;">Toast hazelnuts at 160°C for 8 minutes. Rub vigorously inside a kitchen towel to remove bitter skins before crushing.</p>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Soil Biology</div>
+                <div class="mag-spread-title">Mycorrhizal Networks</div>
+                <p class="mag-spread-text columns">Beneath a healthy organic field lies a web of fungal hyphae connecting root systems. These mycorrhizae trade water and deep phosphorus for plant sugars. Tillage disrupts these delicate biological networks, prompting farmers to adopt no-till seeding systems to protect soil vitality.</p>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Slow Living</div>
+                <div class="mag-spread-quote" style="border-left-color: var(--emerald);">"Good food is a negotiation between soil and human patience."</div>
+                <p class="mag-spread-text" style="margin-top: 16px;">— Clara van de Berg, Dutch agrarian scholar, on sustainable culinary pathways.</p>
+                <div style="margin-top: 24px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 12px; font-size: 8.5px; color: #6b7280; font-family: var(--font-mono);">FIELD & TABLE &middot; ISSUE 88</div>
+              `
+            }
+          ]
+        },
+        'northbound': {
+          title: 'Northbound',
+          issue: 'Issue 41 &middot; Quarterly',
+          category: 'Lifestyle & Fashion',
+          desc: 'A premium travel and interior architecture catalog focusing on Nordic minimalism and remote escapes. In this issue: cabin designs in Norway, slow travel paths, and raw oak woodwork.',
+          features: [
+            '<strong>Norwegian Cabins:</strong> Minimal footprints on granite fjords.',
+            '<strong>Slow Travel:</strong> Train networks across Lapland.',
+            '<strong>Materiality:</strong> The textured warmth of raw oak.'
+          ],
+          priceSingle: '$6.99',
+          priceAnnual: '$55.00',
+          spreads: [
+            {
+              left: `
+                <div class="mag-spread-subtitle">Architecture</div>
+                <div class="mag-spread-title">Fjordland Retreats</div>
+                <p class="mag-spread-text columns">Architects are designing off-grid cabins that blend seamlessly into Norway\'s granite coasts. Elevating structures on slender steel stilts preserves native vegetation, allowing cold wind and spring snow-melt to flow underneath without compromising home insulation.</p>
+              `,
+              right: `
+                <div class="mag-spread-photo" style="background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80&w=400');">
+                  <div class="mag-spread-photo-caption">Fjord lines: Minimalist black timber cladding weathering under salty coastal rain.</div>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Transit</div>
+                <div class="mag-spread-title">Lapland Night Trains</div>
+                <p class="mag-spread-text">Skipping regional commuter flights, travelers are booking sleeper berths on Lapland\'s arctic train routes. The gentle movement over snowy tracks provides a meditative workspace and visual access to quiet birch forests under early dawn light.</p>
+                <div class="mag-spread-quote">"True luxury is measured in hours, not points on a speed indicator."</div>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Interior Details</div>
+                <div class="mag-spread-title">Treated Oak Surfaces</div>
+                <p class="mag-spread-text">Raw white oak carries a neutral, calming light. Craftsmen treat surfaces with biological wax oils to protect fibers while preserving the tactile, open-pore texture of the wood grain, creating a soft matte finish that diffuses winter sunlight.</p>
+                <div class="mag-spread-feature-box" style="border-left-color: #7C9FD9;">
+                  <div class="mag-spread-feature-title" style="color: #2C4A80;">DESIGN STANDARD</div>
+                  <p class="mag-spread-text" style="font-size: 8.5px; margin-bottom: 0;">White oak density requires slow tooling speeds to prevent friction scorch. Finished boards must sit in ambient humidity for 48 hours prior to oil application.</p>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Lighting</div>
+                <div class="mag-spread-title">Nordic Twilight Shadow</div>
+                <p class="mag-spread-text columns">In high latitudes, twilight stretches for hours, casting low, soft shadows. Interior designers utilize wide, low-profile windows to channel this light, skipping overhead spot lamps in favor of indirect warm floor sconces that mimic campfire embers.</p>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Design Ethos</div>
+                <div class="mag-spread-quote" style="border-left-color: #7C9FD9;">"Minimalism is not about emptying a room; it is about honoring the spaces in between."</div>
+                <p class="mag-spread-text" style="margin-top: 16px;">— Henrik Solberg, interior designer, Oslo.</p>
+                <div style="margin-top: 24px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 12px; font-size: 8.5px; color: #6b7280; font-family: var(--font-mono);">NORTHBOUND &middot; AUTUMN ISSUE</div>
+              `
+            }
+          ]
+        },
+        'ledger-weekly': {
+          title: 'Ledger Weekly',
+          issue: 'Issue 156 &middot; Weekly',
+          category: 'Business & Finance',
+          desc: 'A high-impact news weekly covering capital markets, monetary policy, and corporate strategy. In this issue: venture debt adjustments, lithium cell logistics, and digital banking regulations.',
+          features: [
+            '<strong>Venture Shift:</strong> Capital shifts from equity to structured debt.',
+            '<strong>Battery Supply:</strong> Geopolitics of global lithium mining.',
+            '<strong>Regulatory Brief:</strong> Decentralized settlement oversight.'
+          ],
+          priceSingle: '$4.99',
+          priceAnnual: '$49.99',
+          spreads: [
+            {
+              left: `
+                <div class="mag-spread-subtitle">Capital Markets</div>
+                <div class="mag-spread-title">The Venture Debt Frontier</div>
+                <p class="mag-spread-text columns">As startup valuations undergo correction, founders are opting for non-dilutive financing alternatives. Venture debt structures allow fast-growing firms to extend their runway without forcing down-rounds, though they carry strict covenants that demand close operational discipline.</p>
+              `,
+              right: `
+                <div class="mag-spread-photo" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=400');">
+                  <div class="mag-spread-photo-caption">Market floors: Rapid pricing tickers processing institutional liquidity shifts.</div>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Global Logistics</div>
+                <div class="mag-spread-title">Lithium Corridor Realignments</div>
+                <p class="mag-spread-text">Automotive manufacturers are establishing direct off-take agreements with processing plants in Australia and South America. Controlling chemical processing steps proves crucial as logistics firms face supply delays across maritime routes.</p>
+                <div class="mag-spread-quote">"Securing mines is useless if you don't control the refining capacity in between."</div>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Regulatory Watch</div>
+                <div class="mag-spread-title">Taming Decentralized Finance</div>
+                <p class="mag-spread-text">Central bankers are proposing unified standards for digital settlement assets. The focus centers on reserve transparency and auditability, seeking to protect deposit stability without throttling API-driven automation.</p>
+                <div class="mag-spread-feature-box" style="border-left-color: var(--gold);">
+                  <div class="mag-spread-feature-title" style="color: var(--gold-deep);">MONETARY BRIEF</div>
+                  <p class="mag-spread-text" style="font-size: 8.5px; margin-bottom: 0;">Global digital transaction values are projected to exceed $15T by year-end, spurring regulatory concern regarding sovereign liquidity control and currency displacement.</p>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Corporate Governance</div>
+                <div class="mag-spread-title">Boardroom Stewardship</div>
+                <p class="mag-spread-text columns">Institutional investors are demanding active oversight on supply chain sustainability and workforce automation. Board committees are expanding to include technological advisors who evaluate capital allocation for deep-learning initiatives, balancing quarterly profit targets with multi-year liability reductions.</p>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Markets Insight</div>
+                <div class="mag-spread-quote" style="border-left-color: var(--gold);">"Risk is a pricing mismatch, not just a threat to stability."</div>
+                <p class="mag-spread-text" style="margin-top: 16px;">— Amanda Sterling, Chief Risk Officer, Vanguard Partners.</p>
+                <div style="margin-top: 24px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 12px; font-size: 8.5px; color: #6b7280; font-family: var(--font-mono);">LEDGER WEEKLY &middot; VOLUME 12</div>
+              `
+            }
+          ]
+        },
+        'vogueish': {
+          title: 'Vogueish',
+          issue: 'Issue 480 &middot; Monthly',
+          category: 'Lifestyle & Fashion',
+          desc: 'High fashion, aesthetics, and textile design. Inside this issue: Paris haute couture runway retrospectives, organic linen designers, and the geometry of architectural tailoring.',
+          features: [
+            '<strong>Haute Couture:</strong> Sculptural shapes on Paris runways.',
+            '<strong>Linen & Earth:</strong> Organic dyes and local weaving farms.',
+            '<strong>Tailoring Geometry:</strong> Sharp shoulders and structured wool.'
+          ],
+          priceSingle: '$5.99',
+          priceAnnual: '$45.00',
+          spreads: [
+            {
+              left: `
+                <div class="mag-spread-subtitle">Paris Runway</div>
+                <div class="mag-spread-title">The Sculptural Silhouette</div>
+                <p class="mag-spread-text columns">This season, Paris designers are abandoning unstructured flows, opting instead for heavy wools and canvases shaped like gallery sculptures. Collars rise like paper folds, and shoulders project sharp geometric shadows, blurring the boundary between garment and armor.</p>
+              `,
+              right: `
+                <div class="mag-spread-photo" style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=400');">
+                  <div class="mag-spread-photo-caption">High style: Clean wool jackets tailored with precise, hidden seam runs.</div>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Eco Textile</div>
+                <div class="mag-spread-title">Woven by the River</div>
+                <p class="mag-spread-text">A small weaving farm in Normandy is gaining attention for its water-neutral linen runs. Using roots and walnut shells for natural dye, they produce organic, earthy fabrics that retain a stiff, authentic hand reminiscent of ancient flax textiles.</p>
+                <div class="mag-spread-quote">"True sustainability isn't an label — it's an operational limitation you accept."</div>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Tailor Talk</div>
+                <div class="mag-spread-title">The Physics of the Shoulder Joint</div>
+                <p class="mag-spread-text">Master tailor Antonio Rossi explains the complex canvas insertions that create a sharp jacket drape. "The armhole must be cut high, allowing the sleeve to hang clean while the shoulder line projects straight, independent of the wearer's motion."</p>
+                <div class="mag-spread-feature-box" style="border-left-color: #EC4899;">
+                  <div class="mag-spread-feature-title" style="color: #831843;">MATERIAL GUIDE</div>
+                  <p class="mag-spread-text" style="font-size: 8.5px; margin-bottom: 0;">Horsehair canvas is steamed three times before insertion to prevent shrinkage and fabric warping over time.</p>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Accessory Line</div>
+                <div class="mag-spread-title">The Minimalist Clasp</div>
+                <p class="mag-spread-text columns">Bags are losing prominent logos in favor of functional, brushed-metal clasps. Jewelers are collaborating with leather artisans to design structural closures that double as minimalist hardware, emphasizing functional weight over brand markers.</p>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Aesthetic Note</div>
+                <div class="mag-spread-quote" style="border-left-color: #EC4899;">"Fashion is transient, but the line of a shoulder is permanent geometry."</div>
+                <p class="mag-spread-text" style="margin-top: 16px;">— Clara Moreau, fashion editor, Vogueish.</p>
+                <div style="margin-top: 24px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 12px; font-size: 8.5px; color: #6b7280; font-family: var(--font-mono);">VOGUEISH &middot; VOLUME 480</div>
+              `
+            }
+          ]
+        },
+        'founders-co': {
+          title: 'Founders & Co.',
+          issue: 'Issue 14 &middot; Bimonthly',
+          category: 'Business & Finance',
+          desc: 'Telling the authentic stories of builders, disruptors, and startup architects. Inside: bootstrap tactics, AI cloud infrastructure scaling, and co-founder equity negotiations.',
+          features: [
+            '<strong>Bootstrap Story:</strong> Building to $10M ARR without VC capital.',
+            '<strong>Cloud Physics:</strong> High-performance computing scaling bottlenecks.',
+            '<strong>Equity Table:</strong> Designing fair vestings for early hires.'
+          ],
+          priceSingle: '$5.00',
+          priceAnnual: '$29.99',
+          spreads: [
+            {
+              left: `
+                <div class="mag-spread-subtitle">Startup Stories</div>
+                <div class="mag-spread-title">The Power of No-Funding</div>
+                <p class="mag-spread-text columns">A profile of three developers who built a database indexing tool to $10M in annual revenue while retaining 100% of their equity. Skipping VC pitch rounds allowed them to focus purely on customer needs, forcing organic profitability from week one.</p>
+              `,
+              right: `
+                <div class="mag-spread-photo" style="background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=400');">
+                  <div class="mag-spread-photo-caption">Collaborative engineering: Whiteboards and local servers driving system testing.</div>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Tech Scale</div>
+                <div class="mag-spread-title">The Cloud Wall</div>
+                <p class="mag-spread-text">As AI model requests climb, startups face soaring computing bills. Engineers are moving away from monolithic cloud providers, establishing hybrid networks with bare-metal hardware providers to slash inference costs by up to 60%.</p>
+                <div class="mag-spread-quote">"Renting servers indefinitely is like leasing a house forever — eventually, you need to buy real estate."</div>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Co-Founder dynamics</div>
+                <div class="mag-spread-title">Splitting the Pie fairly</div>
+                <p class="mag-spread-text">Negotiating equity doesn't have to be a source of tension. Advisors recommend dynamic vesting arrangements that adjust based on milestone execution, keeping founder incentives aligned through critical launch periods.</p>
+                <div class="mag-spread-feature-box" style="border-left-color: #6366F1;">
+                  <div class="mag-spread-feature-title" style="color: #312E81;">VESTING STANDARD</div>
+                  <p class="mag-spread-text" style="font-size: 8.5px; margin-bottom: 0;">Standard four-year vesting with a one-year cliff remains the baseline, but performance-tied accelerators are gaining favor in technical roles.</p>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Growth Ops</div>
+                <div class="mag-spread-title">The Customer Support Engine</div>
+                <p class="mag-spread-text columns">Bootstrapped companies often require all engineers to spend 10% of their time resolving customer support tickets. This practice keeps developers intimately connected to user friction points, leading to faster bugs remediation and better product roadmaps.</p>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Builder Mindset</div>
+                <div class="mag-spread-quote" style="border-left-color: #6366F1;">"If you launch a product you are proud of, you waited too long to build it."</div>
+                <p class="mag-spread-text" style="margin-top: 16px;">— Reid Hoffman, adapted for modern software speed requirements.</p>
+                <div style="margin-top: 24px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 12px; font-size: 8.5px; color: #6b7280; font-family: var(--font-mono);">FOUNDERS & CO. &middot; BIANNUAL REVIEW</div>
+              `
+            }
+          ]
+        },
+        'quest': {
+          title: 'Quest',
+          issue: 'Issue 84 &middot; Monthly',
+          category: 'GK & Competitive Exams',
+          desc: 'A comprehensive journal of science, history, and current affairs curated for competitive exams and general knowledge. Includes visual infographics and deep briefings.',
+          features: [
+            '<strong>Science Tracker:</strong> Gravitational waves and cosmic mapping.',
+            '<strong>History Panel:</strong> The Silk Road and maritime trade cycles.',
+            '<strong>Civics Brief:</strong> Comparative constitutions and structural checks.'
+          ],
+          priceSingle: '$4.50',
+          priceAnnual: '$35.00',
+          spreads: [
+            {
+              left: `
+                <div class="mag-spread-subtitle">Cosmology</div>
+                <div class="mag-spread-title">Gravitational Waves</div>
+                <p class="mag-spread-text columns">Using laser interferometers, astronomers are recording the tiny vibrations caused by black hole collisions billions of light-years away. These waves provide a new medium to explore cosmic history, bypassed by standard light-based astronomy.</p>
+              `,
+              right: `
+                <div class="mag-spread-photo" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=400');">
+                  <div class="mag-spread-photo-caption">Space waves: An artistic model representing the distortion of spacetime curvature.</div>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">History Focus</div>
+                <div class="mag-spread-title">Monsoons of the Indian Ocean</div>
+                <p class="mag-spread-text">Ancient maritime trade across the Indian Ocean relied heavily on predictable monsoon winds. Roman and Arab sailors timed their voyages to catch summer currents toward Indian ports, returning on winter winds with spices and silk.</p>
+                <div class="mag-spread-quote">"Trade routes aren't just paths on dirt — they are dictated by weather physics."</div>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Civics Lab</div>
+                <div class="mag-spread-title">Parliamentary vs. Presidential</div>
+                <p class="mag-spread-text">Compare structural check balances across major democracies. Parliamentary systems merge executive and legislative powers for faster policy implementation, while presidential models focus on separation of powers to prevent single-party dominance.</p>
+                <div class="mag-spread-feature-box" style="border-left-color: #06B6D4;">
+                  <div class="mag-spread-feature-title" style="color: #083344;">EXAM SUMMARY</div>
+                  <p class="mag-spread-text" style="font-size: 8.5px; margin-bottom: 0;">Be prepared to compare legislative gridlock rates, stability indices, and emergency executive power provisions in both governance models.</p>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Biochemistry</div>
+                <div class="mag-spread-title">CRISPR Gene Edits</div>
+                <p class="mag-spread-text columns">Molecular biologists utilize Cas9 enzymes to slice double-helix DNA strands at target locations, enabling precise nucleotide insertion. This technology promises therapies for sickle cell anemia and congenital blindness, prompting ethical discussions regarding genomic modifications.</p>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Study Key</div>
+                <div class="mag-spread-quote" style="border-left-color: #06B6D4;">"Science is not a collection of facts; it is the method we use to verify them."</div>
+                <p class="mag-spread-text" style="margin-top: 16px;">— Dr. Evelyn Thorne, astrophysicist, during her lecture on academic rigor.</p>
+                <div style="margin-top: 24px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 12px; font-size: 8.5px; color: #6b7280; font-family: var(--font-mono);">QUEST JOURNAL &middot; ISSUE 84</div>
+              `
+            }
+          ]
+        },
+        'matriarch': {
+          title: 'Matriarch',
+          issue: 'Issue 12 &middot; Quarterly',
+          category: 'Woman & Family',
+          desc: 'Exploring modern motherhood, career integration, family wellness, and financial independence. Inside: flexible work structures, child development studies, and workspace designs.',
+          features: [
+            '<strong>Work Shift:</strong> Structuring asynchronous schedules.',
+            '<strong>Child Development:</strong> Play-based learning in early years.',
+            '<strong>Home Workspace:</strong> Designing spaces that balance focus and kids.'
+          ],
+          priceSingle: '$5.50',
+          priceAnnual: '$39.00',
+          spreads: [
+            {
+              left: `
+                <div class="mag-spread-subtitle">Parenting & Career</div>
+                <div class="mag-spread-title">Asynchronous Balance</div>
+                <p class="mag-spread-text columns">Working mothers are leading the shift toward async work schedules. By blocking focused morning hours and late evenings, they balance corporate tasks with family activities, proving that presence is less critical than clear documentation.</p>
+              `,
+              right: `
+                <div class="mag-spread-photo" style="background-image: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=400');">
+                  <div class="mag-spread-photo-caption">Working spaces: A home office configured for parent focus and child safety.</div>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Child Development</div>
+                <div class="mag-spread-title">The Power of Loose Parts</div>
+                <p class="mag-spread-text">Research highlights the cognitive benefits of play using unstructured materials like wooden blocks, pinecones, and water. Unlike plastic toys, these loose parts prompt creative problem-solving and open-ended play cycles.</p>
+                <div class="mag-spread-quote">"When a toy does too many things, the child does too little."</div>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Home Organization</div>
+                <div class="mag-spread-title">Shared Play Boundaries</div>
+                <p class="mag-spread-text">Design a living room that serves both adult relaxation and child play. By utilizing low, closed cupboards for toys and open shelving for books, family spaces can quickly shift from play zones to quiet evening libraries.</p>
+                <div class="mag-spread-feature-box" style="border-left-color: #F43F5E;">
+                  <div class="mag-spread-feature-title" style="color: #4C0519;">DEVELOPMENT NOTE</div>
+                  <p class="mag-spread-text" style="font-size: 8.5px; margin-bottom: 0;">Allowing children to manage their own toy cleanup cultivates agency and spatial categorization skills starting at age three.</p>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Financial Wellness</div>
+                <div class="mag-spread-title">Family Investment Funds</div>
+                <p class="mag-spread-text columns">Financial planning is moving from simple savings accounts to family investment trusts. Parents are establishing long-term index portfolios that vest when children enter higher education, utilizing automated monthly contributions to offset inflation risks.</p>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Family Focus</div>
+                <div class="mag-spread-quote" style="border-left-color: #F43F5E;">"Nurturing a family is an investment in human connection, not just a set of routines."</div>
+                <p class="mag-spread-text" style="margin-top: 16px;">— Elena Rostova, family counselor and editor of Matriarch.</p>
+                <div style="margin-top: 24px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 12px; font-size: 8.5px; color: #6b7280; font-family: var(--font-mono);">MATRIARCH &middot; ISSUE 12</div>
+              `
+            }
+          ]
+        },
+        'sprout': {
+          title: 'Sprout',
+          issue: 'Issue 18 &middot; Monthly',
+          category: 'Children & Teens',
+          desc: 'A colorful, highly interactive science and literature journal for children aged 8-12. Features illustrated puzzle guides, basic physics experiments, and inspiring short stories.',
+          features: [
+            '<strong>Kitchen Physics:</strong> Constructing a lemon battery.',
+            '<strong>Adventure Tale:</strong> The Echoing Forest short story.',
+            '<strong>Puzzle Pages:</strong> Hidden gear structures.'
+          ],
+          priceSingle: '$4.00',
+          priceAnnual: '$24.99',
+          spreads: [
+            {
+              left: `
+                <div class="mag-spread-subtitle">Kitchen Lab</div>
+                <div class="mag-spread-title">The Lemon Battery</div>
+                <p class="mag-spread-text columns">Did you know a lemon can power a small light? By inserting a copper coin and a galvanized nail into a lemon, you create a chemical reaction. Electrons flow from the zinc nail to the copper coin, generating a tiny electric current.</p>
+              `,
+              right: `
+                <div class="mag-spread-photo" style="background-image: url('https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&q=80&w=400');">
+                  <div class="mag-spread-photo-caption">Eco Science: Exploring green chemistry and voltage using simple home fruits.</div>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Short Story</div>
+                <div class="mag-spread-title">The Echoing Forest</div>
+                <p class="mag-spread-text">Leo walked into the woods, carrying his grandfather\'s compass. The needles didn\'t point north — they pointed to the nearest giant oak tree. Following the compass, Leo heard a soft hum that seemed to come from the bark itself.</p>
+                <div class="mag-spread-quote">"If you listen closely, the trees aren't quiet — they are just speaking slowly."</div>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Math Puzzles</div>
+                <div class="mag-spread-title">The Gear Grid Challenge</div>
+                <p class="mag-spread-text">If you have three interlocking gears, and you turn the first one clockwise, which way does the third gear spin? Draw them out and trace the touching teeth to find the direction.</p>
+                <div class="mag-spread-feature-box" style="border-left-color: #10B981;">
+                  <div class="mag-spread-feature-title" style="color: #064E3B;">FUN FACT</div>
+                  <p class="mag-spread-text" style="font-size: 8.5px; margin-bottom: 0;">Friction is the force that stops things from sliding. Without friction, your shoes would slide out from under you, and you couldn't walk!</p>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Biology Guide</div>
+                <div class="mag-spread-title">Leaf Veins & Water Pipes</div>
+                <p class="mag-spread-text columns">Hold a leaf up to the light. Do you see the network of thin lines? Those are xylem vessels. They act like tiny straws, pulling water up from the roots to the leaves. When a leaf loses water, it pulls more up from the soil, like drinking a soda.</p>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Quote of the Month</div>
+                <div class="mag-spread-quote" style="border-left-color: #10B981;">"Curiosity is the superpower that turns ordinary things into mysteries."</div>
+                <p class="mag-spread-text" style="margin-top: 16px;">— Professor Barnaby Seed, child educator and author.</p>
+                <div style="margin-top: 24px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 12px; font-size: 8.5px; color: #6b7280; font-family: var(--font-mono);">SPROUT SCIENCE &middot; VOL 18</div>
+              `
+            }
+          ]
+        },
+        'aether': {
+          title: 'Aether',
+          issue: 'Issue 8 &middot; Quarterly',
+          category: 'Specialised & Niche Interests',
+          desc: 'Exploring deep space, quantum physics, and galactic evolution. In this issue: cosmic microwave backgrounds, stellar nurseries, and quantum entanglement experiments.',
+          features: [
+            '<strong>Deep Cosmos:</strong> Mapping the cosmic microwave background.',
+            '<strong>Stellar Nurseries:</strong> Star formation inside Orion Nebula.',
+            '<strong>Quantum Lab:</strong> Photons entangled across 100 kilometers.'
+          ],
+          priceSingle: '$6.50',
+          priceAnnual: '$49.00',
+          spreads: [
+            {
+              left: `
+                <div class="mag-spread-subtitle">Astrophysics</div>
+                <div class="mag-spread-title">Cosmic Radiation</div>
+                <p class="mag-spread-text columns">The cosmic microwave background is the echo of the Big Bang, stretched across billions of years into microwave wavelengths. Space telescopes are mapping this radiation, revealing tiny density fluctuations that seeded galaxies.</p>
+              `,
+              right: `
+                <div class="mag-spread-photo" style="background-image: url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&q=80&w=400');">
+                  <div class="mag-spread-photo-caption">Orion dust: Thick clouds of hydrogen gas condensing to form next-generation stars.</div>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Quantum Physics</div>
+                <div class="mag-spread-title">Entangled States</div>
+                <p class="mag-spread-text">When two particles are entangled, changes to one instantly affect the other, even if separated by light-years. Researchers have demonstrated this link across 120 kilometers of open air between Mediterranean islands.</p>
+                <div class="mag-spread-quote">"Spooky action at a distance is a physical reality, not a conceptual oversight."</div>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Stellar Nurseries</div>
+                <div class="mag-spread-title">The Gravity Collapse</div>
+                <p class="mag-spread-text">Inside nebulae, gravitational pulls slowly overcome gas pressure. Pockets of dust condense, spinning faster and growing hotter until core temperatures spark hydrogen fusion, signaling the birth of a protostar.</p>
+                <div class="mag-spread-feature-box" style="border-left-color: #8B5CF6;">
+                  <div class="mag-spread-feature-title" style="color: #2E1065;">SCALE DATAPOINT</div>
+                  <p class="mag-spread-text" style="font-size: 8.5px; margin-bottom: 0;">Protostars typically require 100,000 years of gravitational collapse before core ignition temperatures reach 15 million Kelvin.</p>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Space Exploration</div>
+                <div class="mag-spread-title">The Void Mechanics</div>
+                <p class="mag-spread-text columns">Interstellar probes are entering the heliopause, where solar winds meet cosmic particles. Measuring magnetic shifts at the solar boundary provides clues regarding the density of the interstellar medium and galactic shielding capabilities.</p>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Cosmos Insight</div>
+                <div class="mag-spread-quote" style="border-left-color: #8B5CF6;">"We are carbon compounds that explore space — the cosmos observing itself."</div>
+                <p class="mag-spread-text" style="margin-top: 16px;">— Dr. Evelyn Thorne, astrophysicist.</p>
+                <div style="margin-top: 24px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 12px; font-size: 8.5px; color: #6b7280; font-family: var(--font-mono);">AETHER JOURNAL &middot; ISSUE 8</div>
+              `
+            }
+          ]
+        },
+        'pitch-track': {
+          title: 'Pitch & Track',
+          issue: 'Issue 45 &middot; Bimonthly',
+          category: 'Specialised & Niche Interests',
+          desc: 'High-end athletic stories, training physiology, and sport culture. In this issue: high-altitude marathon training, cycling aerodynamics, and climbing biomechanics.',
+          features: [
+            '<strong>Altitude Shift:</strong> Erythropoietin responses in Kenya.',
+            '<strong>Wind Physics:</strong> Air friction models in velodromes.',
+            '<strong>Climbing Lab:</strong> Muscle fatigue and contact friction.'
+          ],
+          priceSingle: '$5.00',
+          priceAnnual: '$35.00',
+          spreads: [
+            {
+              left: `
+                <div class="mag-spread-subtitle">Endurance</div>
+                <div class="mag-spread-title">The Oxygen Boundary</div>
+                <p class="mag-spread-text columns">Training at 2,400 meters above sea level forces the body to adapt to lower oxygen pressure. Kidneys release erythropoietin, stimulating red blood cell production to boost oxygen transport capacity in muscles.</p>
+              `,
+              right: `
+                <div class="mag-spread-photo" style="background-image: url('https://images.unsplash.com/photo-1502224562085-639556652f33?auto=format&fit=crop&q=80&w=400');">
+                  <div class="mag-spread-photo-caption">Sprint mechanics: Muscle groups firing to transition mass across horizontal tracks.</div>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Aerodynamics</div>
+                <div class="mag-spread-title">The Velodrome Tunnel</div>
+                <p class="mag-spread-text">At speeds exceeding 50 km/h, 90% of a cyclist\'s energy is spent overcoming air resistance. Wind tunnel tests show that helmet shapes and fabric seams reduce drag, shaving milliseconds off track times.</p>
+                <div class="mag-spread-quote">"Aerodynamics isn't just about speed — it is about energy conservation."</div>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Biomechanics</div>
+                <div class="mag-spread-title">Friction & Grip</div>
+                <p class="mag-spread-text">Climbers rely on friction between skin and rock. Magnesium carbonate chalk absorbs sweat, improving contact stability. Biomechanics studies highlight how tendon leverage in fingers dictates holds holding capability.</p>
+                <div class="mag-spread-feature-box" style="border-left-color: #3B82F6;">
+                  <div class="mag-spread-feature-title" style="color: #1E3A8A;">TRAINING DATA</div>
+                  <p class="mag-spread-text" style="font-size: 8.5px; margin-bottom: 0;">Altitude acclimation requires 14 days minimum. Aerobic performance gains typically decay within 21 days of returning to sea level.</p>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Psychology</div>
+                <div class="mag-spread-title">The Flow Trigger</div>
+                <p class="mag-spread-text columns">Athletes entering flow state show reduced activity in the prefrontal cortex. This transient hypofrontality silences self-criticism, allowing motor patterns to execute automatically and improving reaction times under competitive pressure.</p>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Sport Ethos</div>
+                <div class="mag-spread-quote" style="border-left-color: #3B82F6;">"Pain is information, not a barrier to performance."</div>
+                <p class="mag-spread-text" style="margin-top: 16px;">— Coach Marcus Vance, Olympian training supervisor.</p>
+                <div style="margin-top: 24px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 12px; font-size: 8.5px; color: #6b7280; font-family: var(--font-mono);">PITCH & TRACK &middot; AUTUMN REVIEW</div>
+              `
+            }
+          ]
+        },
+        'the-regionalist': {
+          title: 'The Regionalist',
+          issue: 'Issue 32 &middot; Quarterly',
+          category: 'Specialised & Niche Interests',
+          desc: 'Dedicated to regional literature, essays, and translating local dialects. Inside this issue: Hindi poetry structures, Tamil classics translations, and Bengali short story forms.',
+          features: [
+            '<strong>Hindi Poetic meter:</strong> Exploring Dohe structures.',
+            '<strong>Tamil Classics:</strong> Translating Thirukkural for modern readers.',
+            '<strong>Bengali Prose:</strong> The legacy of short stories in Kolkata.'
+          ],
+          priceSingle: '$4.50',
+          priceAnnual: '$32.00',
+          spreads: [
+            {
+              left: `
+                <div class="mag-spread-subtitle">Poetics</div>
+                <div class="mag-spread-title">Rhythm of the Dohe</div>
+                <p class="mag-spread-text columns">Hindi couplets rely on strict syllable counts. A Dohaa has two lines, each divided into two segments. Syllable counts of 13 and 11 syllables create a rhythmic balance that carries moral and philosophical insights.</p>
+              `,
+              right: `
+                <div class="mag-spread-photo" style="background-image: url('https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&q=80&w=400');">
+                  <div class="mag-spread-photo-caption">Written sheets: Ink scripts preserving historical dialects and prose structures.</div>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Translations</div>
+                <div class="mag-spread-title">Translating the Thirukkural</div>
+                <p class="mag-spread-text">Translating classic Tamil couplets requires preserving both their concise syntax and ethical depth. Scholars debate whether to maintain the original rhyme schemes or focus purely on semantic clarity for English readers.</p>
+                <div class="mag-spread-quote">"Translation is not matching words; it is moving a cultural mind into a new home."</div>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Bengali Prose</div>
+                <div class="mag-spread-title">The Kolkata Coffee House Legacy</div>
+                <p class="mag-spread-text">Bengali short stories carry a distinct social realism. Writers in Kolkata Coffee House salons shaped post-independence literature, trading academic style for vernacular dialogue that reflected local working struggles.</p>
+                <div class="mag-spread-feature-box" style="border-left-color: #D97706;">
+                  <div class="mag-spread-feature-title" style="color: #78350F;">LITERARY KEY</div>
+                  <p class="mag-spread-text" style="font-size: 8.5px; margin-bottom: 0;">Classic Indian poetry often utilizes Rasa theory, which classifies nine aesthetic emotions that a successful literary piece must evoke in the reader.</p>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Oral History</div>
+                <div class="mag-spread-title">Voices in Dialect</div>
+                <p class="mag-spread-text columns">Recording regional stories helps preserve local dialects. Researchers travel between rural communities to record vernacular phrases and idioms, translating them into academic catalogs to preserve regional linguistic histories.</p>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Writer's Note</div>
+                <div class="mag-spread-quote" style="border-left-color: #D97706;">"A language dies when we stop using it to tell jokes and share secrets."</div>
+                <p class="mag-spread-text" style="margin-top: 16px;">— Prof. Satyajit Sen, linguist, Jadavpur University.</p>
+                <div style="margin-top: 24px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 12px; font-size: 8.5px; color: #6b7280; font-family: var(--font-mono);">THE REGIONALIST &middot; ISSUE 32</div>
+              `
+            }
+          ]
+        }
+      };
+
+      // Modal DOM Elements
+      const modal = document.getElementById('mag-preview-modal');
+      const backdrop = modal.querySelector('.mag-modal-backdrop');
+      const closeBtn = modal.querySelector('.mag-modal-close');
+      const modalTitle = document.getElementById('modal-mag-title');
+      const modalIssue = document.getElementById('modal-mag-issue');
+      const modalDesc = document.getElementById('modal-mag-desc');
+      const modalFeaturesList = document.getElementById('modal-mag-features-list');
+      const modalPriceSingle = document.getElementById('modal-mag-price-single');
+      const modalPriceAnnual = document.getElementById('modal-mag-price-annual');
+      const leftPageContent = document.getElementById('mag-left-page-content');
+      const rightPageContent = document.getElementById('mag-right-page-content');
+      const prevSpreadBtn = document.getElementById('mag-prev-spread-btn');
+      const nextSpreadBtn = document.getElementById('mag-next-spread-btn');
+      const pageNumIndicator = document.getElementById('mag-page-num-indicator');
+
+      let currentMagId = '';
+      let currentSpreadIndex = 0;
+      let lastFocusedElement = null;
+
+      // Event delegation for preview triggers
+      document.body.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.mag-preview-trigger');
+        if (trigger) {
+          e.preventDefault();
+          e.stopPropagation();
+          const id = trigger.getAttribute('data-id');
+          openPreview(id, trigger);
+        }
+      });
+
+      // Close modal events
+      closeBtn.addEventListener('click', closePreview);
+      backdrop.addEventListener('click', closePreview);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+          closePreview();
+        }
+      });
+
+      // Spread navigation events
+      prevSpreadBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (currentSpreadIndex > 0) {
+          changeSpread(currentSpreadIndex - 1);
+        }
+      });
+
+      nextSpreadBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const mag = magazineData[currentMagId];
+        if (mag && currentSpreadIndex < mag.spreads.length - 1) {
+          changeSpread(currentSpreadIndex + 1);
+        }
+      });
+
+      function openPreview(id, triggerElement) {
+        const data = magazineData[id];
+        if (!data) return;
+
+        lastFocusedElement = triggerElement;
+        currentMagId = id;
+        currentSpreadIndex = 0;
+
+        // Populate Sidebar Details
+        modalTitle.textContent = data.title;
+        modalIssue.innerHTML = data.issue;
+        modalDesc.textContent = data.desc;
+        modalPriceSingle.textContent = data.priceSingle;
+        modalPriceAnnual.innerHTML = `${data.priceAnnual}<span class="price-save">Save 33%</span>`;
+
+        // Populate Features List
+        modalFeaturesList.innerHTML = '';
+        data.features.forEach(feat => {
+          const li = document.createElement('li');
+          li.innerHTML = feat;
+          modalFeaturesList.appendChild(li);
+        });
+
+        // Load First Spread
+        loadSpread(data.spreads[0]);
+
+        // Open Modal
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        // Focus close button for accessibility
+        setTimeout(() => {
+          closeBtn.focus();
+        }, 100);
+
+        // Trap focus inside modal
+        modal.addEventListener('keydown', trapFocus);
+      }
+
+      function closePreview() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        modal.removeEventListener('keydown', trapFocus);
+
+        // Return focus to trigger button
+        if (lastFocusedElement) {
+          lastFocusedElement.focus();
+        }
+      }
+
+      function loadSpread(spread) {
+        leftPageContent.innerHTML = spread.left;
+        rightPageContent.innerHTML = spread.right;
+        
+        // Update nav buttons
+        prevSpreadBtn.disabled = currentSpreadIndex === 0;
+        const mag = magazineData[currentMagId];
+        nextSpreadBtn.disabled = mag ? currentSpreadIndex >= mag.spreads.length - 1 : true;
+
+        // Update page indicator numbers
+        const pageStart = (currentSpreadIndex * 2) + 1;
+        const pageEnd = pageStart + 1;
+        pageNumIndicator.textContent = `Spread ${currentSpreadIndex + 1} of 3 (Pages ${pageStart}-${pageEnd})`;
+
+        // Update page number tags in DOM
+        modal.querySelector('.mag-page-left .mag-page-num').textContent = `Page ${pageStart}`;
+        modal.querySelector('.mag-page-right .mag-page-num').textContent = `Page ${pageEnd}`;
+      }
+
+      function changeSpread(newIndex) {
+        const mag = magazineData[currentMagId];
+        if (!mag) return;
+
+        currentSpreadIndex = newIndex;
+
+        // Apply smooth transition opacity fade
+        leftPageContent.classList.add('page-fade');
+        rightPageContent.classList.add('page-fade');
+
+        setTimeout(() => {
+          loadSpread(mag.spreads[currentSpreadIndex]);
+          leftPageContent.classList.remove('page-fade');
+          rightPageContent.classList.remove('page-fade');
+        }, 220);
+      }
+
+      function trapFocus(e) {
+        const focusableElements = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex="0"]');
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (e.key === 'Tab') {
+          if (e.shiftKey) { // Shift + Tab
+            if (document.activeElement === firstElement) {
+              lastElement.focus();
+              e.preventDefault();
+            }
+          } else { // Tab
+            if (document.activeElement === lastElement) {
+              firstElement.focus();
+              e.preventDefault();
+            }
+          }
+        }
+      }
     });
   </script>
 </body>
