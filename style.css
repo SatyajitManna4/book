@@ -3952,3 +3952,529 @@ textarea.form-control {
   width: 18px;
   height: 18px;
 }
+
+/* =========================================================
+   INTERACTIVE MAGAZINE newsstand EXPLORER
+   ========================================================= */
+
+.mag-filters-container {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 8px 4px 20px 4px;
+  margin-bottom: 30px;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE and Edge */
+  -webkit-overflow-scrolling: touch;
+}
+
+.mag-filters-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.mag-filter-btn {
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.65);
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mag-filter-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.mag-filter-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(232, 163, 61, 0.3);
+}
+
+.mag-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.mag-card.fade-out {
+  opacity: 0;
+  transform: scale(0.92) translateY(15px);
+}
+
+.mag-card.fade-in {
+  opacity: 0;
+  transform: scale(0.92) translateY(-15px);
+}
+
+.mag-card.hidden {
+  display: none !important;
+}
+
+.preview-pill {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.preview-pill:hover {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.25);
+  transform: scale(1.05);
+}
+
+/* =========================================================
+   MAGAZINE PREVIEW MODAL & READER SYSTEM
+   ========================================================= */
+
+.mag-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mag-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mag-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 18, 33, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.mag-modal-container {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  height: 90vh;
+  max-height: 720px;
+  background: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  z-index: 1;
+  transform: scale(0.96) translateY(20px);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mag-modal.open .mag-modal-container {
+  transform: scale(1) translateY(0);
+}
+
+.mag-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.25s ease;
+}
+
+.mag-modal-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: rotate(90deg);
+}
+
+.mag-modal-content {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  height: 100%;
+}
+
+@media (max-width: 900px) {
+  .mag-modal-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1.1fr 0.9fr;
+    overflow-y: auto;
+  }
+  .mag-modal-container {
+    height: 95vh;
+    max-height: none;
+  }
+}
+
+/* Modal Reader Pane */
+.mag-modal-reader {
+  background: #0b0f19; /* dark slate canvas */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  position: relative;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 900px) {
+  .mag-modal-reader {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    min-height: 360px;
+  }
+}
+
+.mag-page-spread {
+  display: flex;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 1.414/1; /* standard landscape booklet ratio */
+  background: #FAF6EF; /* var(--paper) */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.mag-page {
+  flex: 1;
+  padding: 24px;
+  color: var(--charcoal);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.mag-page-left {
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: inset -10px 0 15px rgba(0,0,0,0.03);
+}
+
+.mag-page-right {
+  box-shadow: inset 10px 0 15px rgba(0,0,0,0.03);
+}
+
+.mag-page-num {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: rgba(35, 33, 29, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.mag-page-left .mag-page-num {
+  text-align: left;
+}
+
+.mag-page-right .mag-page-num {
+  text-align: right;
+}
+
+.mag-page-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin: 12px 0;
+  opacity: 1;
+  transition: opacity 0.22s ease;
+}
+
+.mag-page-inner.page-fade {
+  opacity: 0.02;
+}
+
+/* Page spread visual typography & components */
+.mag-spread-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-top: 5px;
+  margin-bottom: 8px;
+}
+
+.mag-spread-subtitle {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--gold-deep);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.mag-spread-text {
+  font-family: var(--font-body);
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+
+.mag-spread-text.columns {
+  column-count: 2;
+  column-gap: 12px;
+}
+
+.mag-spread-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.15);
+}
+
+.mag-spread-photo-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(22, 33, 61, 0.9), transparent);
+  color: var(--white);
+  padding: 20px 10px 8px 10px;
+  font-size: 9px;
+  font-family: var(--font-body);
+  line-height: 1.3;
+}
+
+.mag-spread-quote {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-soft);
+  border-left: 2px solid var(--gold);
+  padding-left: 12px;
+  margin: 12px 0;
+  line-height: 1.35;
+}
+
+.mag-spread-feature-box {
+  background: var(--paper-dim);
+  padding: 10px;
+  border-radius: 4px;
+  border-left: 3px solid var(--emerald);
+  margin-bottom: 8px;
+}
+
+.mag-spread-feature-title {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--emerald);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+/* Reader navigation controls */
+.mag-reader-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.mag-nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.mag-nav-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: scale(1.05);
+}
+
+.mag-nav-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.mag-nav-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mag-page-indicator {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* Modal Sidebar Details Pane */
+.mag-modal-sidebar {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  background: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .mag-modal-sidebar {
+    padding: 30px;
+    overflow-y: visible;
+  }
+}
+
+.mag-sidebar-category {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.mag-modal-sidebar h3 {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--white);
+  margin-top: 8px;
+  margin-bottom: 4px;
+  line-height: 1.1;
+}
+
+.mag-sidebar-issue {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 20px;
+}
+
+.mag-sidebar-desc {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 24px;
+}
+
+.mag-sidebar-features {
+  margin-bottom: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 20px;
+}
+
+.mag-sidebar-features h4 {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.mag-features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mag-features-list li {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 8px;
+  position: relative;
+  padding-left: 16px;
+}
+
+.mag-features-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+.mag-sidebar-pricing {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.price-row:last-child {
+  margin-bottom: 0;
+}
+
+.price-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.price-value {
+  font-size: 16px;
+  color: var(--white);
+  font-weight: 700;
+}
+
+.price-save {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  background: var(--coral);
+  color: var(--white);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 8px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.mag-sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mag-sidebar-actions .btn {
+  justify-content: center;
+  text-align: center;
+  font-size: 13.5px;
+  padding: 12px;
+  width: 100%;
+}
