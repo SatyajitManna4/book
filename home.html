@@ -5,7 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Uniself — Books & Magazines, from every publisher</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style_artistic.css">
 </head>
 
 <body>
@@ -1515,6 +1518,19 @@
               <div class="mag-sub">Vernacular literature & essays</div>
             </div>
           </a>
+
+          <!-- Specialised & Niche (Art of Floral) -->
+          <a href="#" class="mag-card" data-id="art-of-flora" data-categories="niche"
+            style="background-image: url('art_of_f.png'); background-size: contain; background-repeat: no-repeat; background-position: center; background-color: #FAF6EF;">
+            <div class="mag-overlay"
+              style="background: linear-gradient(180deg, rgba(22, 33, 61, 0.1) 0%, rgba(22, 33, 61, 0.75) 100%);">
+            </div>
+            <div class="shine"></div><span class="issue">Issue 12 &middot; Quarterly</span>
+            <div><span class="preview-pill mag-preview-trigger" data-id="art-of-flora">Preview 6 pages free</span>
+              <div class="mag-title">Art of Floral</div>
+              <div class="mag-sub">Traditional motifs & folk patterns</div>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -1848,6 +1864,7 @@
           </form>
         </div>
       </div>
+    </section>
 
   </main>
 
@@ -2964,6 +2981,50 @@
               `
             }
           ]
+        },
+        'art-of-flora': {
+          title: 'Art of Floral',
+          issue: 'Issue 12 &middot; Quarterly',
+          category: 'Specialised & Niche Interests',
+          desc: 'Exploring traditional South Asian folk art, Alpona drawings, and organic line motifs. Inside this issue: drawing guides, botanical ink recipes, and decorative scrolls.',
+          features: [
+            '<strong>Folk Heritage:</strong> The roots of Alpona in village festivals.',
+            '<strong>Ink & Tooling:</strong> Making natural dyes from roots and clay.',
+            '<strong>Motif Guide:</strong> Step-by-step leaf and paisley structures.'
+          ],
+          priceSingle: '$6.50',
+          priceAnnual: '$45.00',
+          spreads: [
+            {
+              left: `
+                <div class="mag-spread-subtitle">Folk Heritage</div>
+                <div class="mag-spread-title">The Bengali Alpona</div>
+                <p class="mag-spread-text columns">Alpona, or Alpana, represents the traditional artistic expression of floor drawings executed on festive occasions. Unlike static paintings, these symbols are drawn using a paste of diluted rice flour, symbolizing agricultural bounty, spiritual purity, and a welcoming home threshold.</p>
+              `,
+              right: `
+                <div class="mag-spread-photo" style="background-image: url('art_of_f.png'); background-size: contain; background-repeat: no-repeat; background-position: center; background-color: #FAF6EF;">
+                  <div class="mag-spread-photo-caption">Line Harmony: Traditional floral curves and symmetric leaf structures.</div>
+                </div>
+              `
+            },
+            {
+              left: `
+                <div class="mag-spread-subtitle">Botanical Dyes</div>
+                <div class="mag-spread-title">Earth & Ink</div>
+                <p class="mag-spread-text">Artists are returning to plant-based inks for calligraphic line drawings. Natural dyes derived from walnut hulls, madder root, and wild clay offer rich brown tones that age gracefully on high-fiber cotton papers without eroding the fibers.</p>
+                <div class="mag-spread-quote">"A drawing that uses natural ink retains the living breath of the soil it came from."</div>
+              `,
+              right: `
+                <div class="mag-spread-subtitle">Workshop</div>
+                <div class="mag-spread-title">Creating Perfect Curvatures</div>
+                <p class="mag-spread-text">To draw continuous, fluid scrolls, control the angle of the brush and use a steady pivot from the wrist. Keep the ink viscosity light enough to glide but thick enough to prevent running on porous paper surfaces.</p>
+                <div class="mag-spread-feature-box" style="border-left-color: var(--gold);">
+                  <div class="mag-spread-feature-title" style="color: var(--gold-deep);">MOTIF STANDARD</div>
+                  <p class="mag-spread-text" style="font-size: 8.5px; margin-bottom: 0;">Traditional patterns begin with a central lotus bud, expanding outwards in concentric waves of leaves, circles, and crescent drops to represent growth.</p>
+                </div>
+              `
+            }
+          ]
         }
       };
 
@@ -3131,6 +3192,31 @@
         }
       }
     });
+  </script>
+    <script>
+    // Reveal elements on scroll
+    const reveals = document.querySelectorAll('.reveal-on-scroll');
+    const revealer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => revealer.observe(el));
+
+    // Grid items stagger
+    const gridItems = document.querySelectorAll('.grid-item');
+    const itemRevealer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          itemRevealer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    gridItems.forEach(el => itemRevealer.observe(el));
   </script>
 </body>
 

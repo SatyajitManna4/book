@@ -5,7 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Uniself — Our Story</title>
-  <link rel="stylesheet" href="style.css">
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style_artistic.css">
 </head>
 
 <body>
@@ -67,7 +72,7 @@
 
   <main id="main">
 
-    <section class="page-hero">
+    <section class="page-hero reveal-on-scroll">
       <div class="shelf-scene" aria-hidden="true"
         style="position:absolute; right:-40px; top:40px; height:340px; width:420px; opacity:0.9;">
         <div class="shelf-row" style="left:0; right:0; bottom:60px; gap:12px;">
@@ -86,7 +91,7 @@
     </section>
 
     <!-- STATS STRIP -->
-    <section style="padding-bottom:0;">
+    <section class="reveal-on-scroll" style="padding-bottom:0;">
       <div class="container">
         <div class="card" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px;">
           <div class="stat-block"><b>2019</b><span>Founded</span></div>
@@ -99,7 +104,7 @@
     </section>
 
     <!-- OUR STORY -->
-    <section>
+    <section class="reveal-on-scroll">
       <div class="container two-col">
         <div>
           <p class="eyebrow">How we started</p>
@@ -130,7 +135,7 @@
     </section>
 
     <!-- MISSION / VALUES -->
-    <section class="section-alt">
+    <section class="section-alt reveal-on-scroll">
       <div class="container">
         <div class="section-head">
           <div>
@@ -166,7 +171,7 @@
     </section>
 
     <!-- LEADERSHIP -->
-    <section>
+    <section class="reveal-on-scroll">
       <div class="container">
         <div class="section-head">
           <div>
@@ -212,7 +217,7 @@
     </section>
 
     <!-- CTA -->
-    <section style="padding-top:0;">
+    <section class="reveal-on-scroll" style="padding-top:0;">
       <div class="container">
         <div class="banner">
           <div>
@@ -270,6 +275,31 @@
   </footer>
 
   <script src="wishlist.js"></script>
+    <script>
+    // Reveal elements on scroll
+    const reveals = document.querySelectorAll('.reveal-on-scroll');
+    const revealer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => revealer.observe(el));
+
+    // Grid items stagger
+    const gridItems = document.querySelectorAll('.grid-item');
+    const itemRevealer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          itemRevealer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    gridItems.forEach(el => itemRevealer.observe(el));
+  </script>
 </body>
 
 </html>

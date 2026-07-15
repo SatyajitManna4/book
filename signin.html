@@ -5,7 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign In — Uniself</title>
-  <link rel="stylesheet" href="style.css">
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style_artistic.css">
 </head>
 
 <body class="auth-page">
@@ -194,6 +199,31 @@
         }
       });
     });
+  </script>
+    <script>
+    // Reveal elements on scroll
+    const reveals = document.querySelectorAll('.reveal-on-scroll');
+    const revealer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => revealer.observe(el));
+
+    // Grid items stagger
+    const gridItems = document.querySelectorAll('.grid-item');
+    const itemRevealer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          itemRevealer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    gridItems.forEach(el => itemRevealer.observe(el));
   </script>
 </body>
 
