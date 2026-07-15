@@ -7,7 +7,9 @@
   <title>Uniself — Books & Magazines, from every publisher</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="style_artistic.css">
 </head>
 
@@ -96,6 +98,10 @@
   <!-- SPINE CATEGORY NAV -->
   <div class="spine-nav">
     <div class="container">
+      <div class="spine-nav-header">
+        <span class="spine-nav-label">Browse Categories</span>
+        <div class="spine-nav-divider"></div>
+      </div>
       <ul>
         <li>
           <a href="#" class="active">Fiction</a>
@@ -254,94 +260,108 @@
             </div>
           </div>
 
-          <div class="shelf-scene" aria-hidden="true">
-            <div class="shelf-row" style="left:0; right:0; bottom:226px;">
-              <div class="shelf-plank"></div>
-            </div>
-            <div class="shelf-row" style="left:0; right:0; bottom:50px; gap:12px; padding-left:6px;">
-              <div class="cover c1"
-                style="background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 8px 6px 8px 14px;">
-                <div class="cover-overlay"></div>
-                <div class="spine-edge"></div>
-                <span class="genre-tag">Fiction</span>
-                <div class="cover-title-rule"></div>
-                <div class="cover-title">The Long Passage</div>
-                <div class="cover-author">Amara Vale</div>
+          <!-- INFINITE BOOK PAGE FLIP SHOWCASE -->
+          <div class="flip-book-wrapper" aria-hidden="true" style="padding: 0; min-height: 290px;">
+            <div class="flip-book" aria-label="Infinite scrolling 3D notebook">
+              <!-- Back Cover -->
+              <div class="flip-page back-cover"></div>
+
+              <!-- Page 4 (Dynamic Content Stack) -->
+              <div class="flip-page page-node" id="page-4">
+                <div class="page-side page-front">
+                  <div class="page-content">
+                    <div class="page-art" style="background-image: url('art_of_f.png');"></div>
+                    <div class="page-header">Chapter IV</div>
+                    <p class="page-text">"To write is to carve a shadow of truth onto the canvas of time. The script
+                      endures when empires crumble into sand."</p>
+                    <div class="page-footer">Page 7</div>
+                  </div>
+                </div>
+                <div class="page-side page-back">
+                  <div class="page-content">
+                    <div class="page-art" style="background-image: url('alpona_book_pattern.jpg');"></div>
+                    <div class="page-header">Colophon</div>
+                    <p class="page-text">"And thus the ink returns to the soil, leaving a trail of gold scrolls. Writing
+                      is the eternal bridge between transient and divine."</p>
+                    <div class="page-footer">Page 8</div>
+                  </div>
+                </div>
               </div>
-              <div class="cover c4 short"
-                style="background-image: url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 8px 6px 8px 14px;">
-                <div class="cover-overlay"></div>
-                <div class="spine-edge"></div>
-                <span class="genre-tag">Memoir</span>
-                <div class="cover-title-rule"></div>
-                <div class="cover-title">Northwind</div>
-                <div class="cover-author">Elena Cho</div>
+
+              <!-- Page 3 (Dynamic Content Stack) -->
+              <div class="flip-page page-node" id="page-3">
+                <div class="page-side page-front">
+                  <div class="page-content">
+                    <div class="page-art" style="background-image: url('art_of_f.png');"></div>
+                    <div class="page-header">Chapter III</div>
+                    <p class="page-text">"The paper holds the echo of the forest, and the ink holds the soul of the
+                      scribe. To write is to breathe life."</p>
+                    <div class="page-footer">Page 5</div>
+                  </div>
+                </div>
+                <div class="page-side page-back">
+                  <div class="page-content">
+                    <div class="page-art" style="background-image: url('alpona_book_pattern.jpg');"></div>
+                    <div class="page-header">Folk & Form</div>
+                    <p class="page-text">Traditional floral scrolls connect the margins, weaving stories of soil, rain,
+                      and harvest. Patterns repeat.</p>
+                    <div class="page-footer">Page 6</div>
+                  </div>
+                </div>
               </div>
-              <div class="cover c2 tall"
-                style="background-image: url('https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 8px 6px 8px 14px;">
-                <div class="cover-overlay"></div>
-                <div class="spine-edge"></div>
-                <span class="genre-tag">Business</span>
-                <div class="cover-title-rule"></div>
-                <div class="cover-title">Field Notes</div>
-                <div class="cover-author">R. Sen Gupta</div>
+
+              <!-- Page 2 (Dynamic Content Stack) -->
+              <div class="flip-page page-node" id="page-2">
+                <div class="page-side page-front">
+                  <div class="page-content">
+                    <div class="page-art" style="background-image: url('art_of_f.png');"></div>
+                    <div class="page-header">Chapter II</div>
+                    <p class="page-text">"A book is a shelf that travels across centuries, carrying voices that refused
+                      to be forgotten by dust."</p>
+                    <div class="page-footer">Page 3</div>
+                  </div>
+                </div>
+                <div class="page-side page-back">
+                  <div class="page-content">
+                    <div class="page-art" style="background-image: url('alpona_book_pattern.jpg');"></div>
+                    <div class="page-header">The Scribe</div>
+                    <p class="page-text">The quill glides over parchment, leaving a trace of gold. Every letter is a
+                      bridge built between two minds.</p>
+                    <div class="page-footer">Page 4</div>
+                  </div>
+                </div>
               </div>
-              <div class="cover c5"
-                style="background-image: url('https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 8px 6px 8px 14px;">
-                <div class="cover-overlay"></div>
-                <div class="spine-edge"></div>
-                <span class="genre-tag">Poetry</span>
-                <div class="cover-title-rule"></div>
-                <div class="cover-title">Halcyon</div>
-                <div class="cover-author">Meher Iyer</div>
+
+              <!-- Page 1 (Dynamic Content Stack) -->
+              <div class="flip-page page-node" id="page-1">
+                <div class="page-side page-front">
+                  <div class="page-content">
+                    <div class="page-art" style="background-image: url('art_of_f.png');"></div>
+                    <div class="page-header">Chapter I</div>
+                    <p class="page-text">"Every library is a gateway to another realm. Every page turned is a step taken
+                      on a path of ink and light."</p>
+                    <div class="page-footer">Page 1</div>
+                  </div>
+                </div>
+                <div class="page-side page-back">
+                  <div class="page-content">
+                    <div class="page-art" style="background-image: url('alpona_book_pattern.jpg');"></div>
+                    <div class="page-header">Beginning</div>
+                    <p class="page-text">The first drop of ink falls upon raw parchment. Thus begins the journey,
+                      bordered by delicate Alpona scrolls.</p>
+                    <div class="page-footer">Page 2</div>
+                  </div>
+                </div>
               </div>
-              <div class="cover c3 short"
-                style="background-image: url('https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 8px 6px 8px 14px;">
-                <div class="cover-overlay"></div>
-                <div class="spine-edge"></div>
-                <span class="genre-tag">Thriller</span>
-                <div class="cover-title-rule"></div>
-                <div class="cover-title">Fever Dream</div>
-                <div class="cover-author">Nikhil Rao</div>
-              </div>
-              <div class="shelf-plank"></div>
-            </div>
-            <div class="shelf-row" style="left:0; right:0; bottom:236px; gap:12px; padding-left:30px;">
-              <div class="cover c6 short"
-                style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 8px 6px 8px 14px;">
-                <div class="cover-overlay"></div>
-                <div class="spine-edge"></div>
-                <span class="genre-tag">Business</span>
-                <div class="cover-title-rule"></div>
-                <div class="cover-title">Wealth Whisperer</div>
-                <div class="cover-author">Marcus Vance</div>
-              </div>
-              <div class="cover c3"
-                style="background-image: url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 8px 6px 8px 14px;">
-                <div class="cover-overlay"></div>
-                <div class="spine-edge"></div>
-                <span class="genre-tag">Thriller</span>
-                <div class="cover-title-rule"></div>
-                <div class="cover-title">Stolen Shadows</div>
-                <div class="cover-author">K.J. Vance</div>
-              </div>
-              <div class="cover c1 tall"
-                style="background-image: url('https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 8px 6px 8px 14px;">
-                <div class="cover-overlay"></div>
-                <div class="spine-edge"></div>
-                <span class="genre-tag">Sci-Fi</span>
-                <div class="cover-title-rule"></div>
-                <div class="cover-title">Beyond the Horizon</div>
-                <div class="cover-author">Prof. Kenji Sato</div>
-              </div>
-              <div class="cover c2"
-                style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 8px 6px 8px 14px;">
-                <div class="cover-overlay"></div>
-                <div class="spine-edge"></div>
-                <span class="genre-tag">Fiction</span>
-                <div class="cover-title-rule"></div>
-                <div class="cover-title">Echo Chamber</div>
-                <div class="cover-author">Priya Nair</div>
+
+              <!-- Front Cover -->
+              <div class="flip-page front-cover">
+                <div class="cover-design">
+                  <div class="cover-logo-mark" style="background-image: url('art_of_f.png');"></div>
+                  <h3>The Scroll</h3>
+                  <span class="sub">Infinite Pages of Ink</span>
+                  <span class="instruction">Hover to Open</span>
+                </div>
               </div>
             </div>
           </div>
@@ -356,8 +376,8 @@
         <span>Featured Shelves:</span>
         <span class="ticker-header-type"><span class="dot coral"></span>Top Sale</span>
         <span class="ticker-header-type"><span class="dot gold"></span>Top Trading</span>
-        <span class="ticker-header-type"><span class="dot emerald"></span>Best Seller</span>
-        <span class="ticker-header-type"><span class="dot light"></span>New Release</span>
+        <span class="ticker-header-type"><span class="dot emerald"></span>Best Offers</span>
+        <span class="ticker-header-type"><span class="dot light"></span>New Arrivals</span>
       </div>
 
       <!-- HERO TICKER BANNER (E-BOOKS SCROLLING RIGHT TO LEFT) -->
@@ -547,6 +567,7 @@
       </div>
     </section>
 
+
     <!-- CATEGORIES -->
     <section>
       <div class="container">
@@ -560,187 +581,397 @@
         <div class="cat-grid">
 
           <!-- Fiction & Literature -->
-          <a href="#" class="cat-tile has-image"
-            style="background-image: url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&q=80&w=400');">
-            <div class="spine-dot"></div>
-            <div class="cat-header">
-              <div class="cat-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-                </svg>
+          <a href="#" class="cat-tile">
+            <div class="cat-body">
+              <div class="spine-dot"></div>
+              <div class="cat-header">
+                <div class="cat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                  </svg>
+                </div>
+                <span class="cat-count">6,204 titles</span>
               </div>
-              <span class="cat-count">6,204 titles</span>
+              <div class="cat-content">
+                <span class="cat-name">Fiction &amp; Literature</span>
+                <span class="cat-subs">Classics, Mystery, Sci-Fi, Thrillers</span>
+              </div>
+              <div class="cat-footer"><span class="cat-action">Explore Category &rarr;</span></div>
             </div>
-            <div class="cat-content">
-              <span class="cat-name">Fiction & Literature</span>
-              <span class="cat-subs">Classics, Mystery, Sci-Fi, Thrillers</span>
-            </div>
-            <div class="cat-footer">
-              <span class="cat-action">Explore Category &rarr;</span>
+            <div class="cat-art-panel">
+              <!-- Feather quill SVG -->
+              <svg class="art-feather" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 5 C45 20, 55 40, 50 65 C45 85, 35 95, 30 115" stroke="#b8924a" stroke-width="1.2"
+                  fill="none" stroke-linecap="round" />
+                <path d="M30 5 C15 20, 5 40, 10 65 C15 85, 25 95, 30 115" stroke="#b8924a" stroke-width="1.2"
+                  fill="none" stroke-linecap="round" />
+                <path d="M30 20 C38 28, 42 40, 40 55" stroke="#c9a55a" stroke-width="0.8" fill="none"
+                  stroke-linecap="round" opacity="0.7" />
+                <path d="M30 20 C22 28, 18 40, 20 55" stroke="#c9a55a" stroke-width="0.8" fill="none"
+                  stroke-linecap="round" opacity="0.7" />
+                <path d="M30 35 C36 40, 38 50, 36 62" stroke="#c9a55a" stroke-width="0.6" fill="none"
+                  stroke-linecap="round" opacity="0.6" />
+                <path d="M30 35 C24 40, 22 50, 24 62" stroke="#c9a55a" stroke-width="0.6" fill="none"
+                  stroke-linecap="round" opacity="0.6" />
+                <path d="M30 55 C33 60, 33 68, 31 76" stroke="#c9a55a" stroke-width="0.5" fill="none" opacity="0.5" />
+                <path d="M30 55 C27 60, 27 68, 29 76" stroke="#c9a55a" stroke-width="0.5" fill="none" opacity="0.5" />
+                <line x1="30" y1="95" x2="30" y2="115" stroke="#8b6a2e" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <!-- Book SVG -->
+              <svg class="art-book" viewBox="0 0 70 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="5" width="46" height="44" rx="2" stroke="#b8924a" stroke-width="1.3"
+                  fill="rgba(196,162,75,0.06)" />
+                <line x1="14" y1="5" x2="14" y2="49" stroke="#b8924a" stroke-width="2" stroke-linecap="round" />
+                <rect x="8" y="5" width="6" height="44" rx="1" fill="rgba(139,94,60,0.12)" stroke="#8b5e3c"
+                  stroke-width="0.8" />
+                <line x1="22" y1="16" x2="48" y2="16" stroke="#c9a55a" stroke-width="0.9" opacity="0.7" />
+                <line x1="22" y1="22" x2="48" y2="22" stroke="#c9a55a" stroke-width="0.9" opacity="0.7" />
+                <line x1="22" y1="28" x2="42" y2="28" stroke="#c9a55a" stroke-width="0.9" opacity="0.5" />
+                <line x1="22" y1="34" x2="45" y2="34" stroke="#c9a55a" stroke-width="0.9" opacity="0.5" />
+                <rect x="28" y="40" width="14" height="8" rx="1" stroke="#b8924a" stroke-width="0.8"
+                  fill="rgba(196,162,75,0.1)" />
+                <line x1="35" y1="40" x2="35" y2="48" stroke="#b8924a" stroke-width="0.6" opacity="0.6" />
+              </svg>
+              <!-- Gold accent dot row -->
+              <div class="art-dots">
+                <span></span><span></span><span></span>
+              </div>
             </div>
           </a>
 
           <!-- Business & Finance -->
-          <a href="#" class="cat-tile has-image"
-            style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=400');">
-            <div class="spine-dot"></div>
-            <div class="cat-header">
-              <div class="cat-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <line x1="18" y1="20" x2="18" y2="10" />
-                  <line x1="12" y1="20" x2="12" y2="4" />
-                  <line x1="6" y1="20" x2="6" y2="14" />
-                </svg>
+          <a href="#" class="cat-tile">
+            <div class="cat-body">
+              <div class="spine-dot"></div>
+              <div class="cat-header">
+                <div class="cat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10" />
+                    <line x1="12" y1="20" x2="12" y2="4" />
+                    <line x1="6" y1="20" x2="6" y2="14" />
+                  </svg>
+                </div>
+                <span class="cat-count">3,910 titles</span>
               </div>
-              <span class="cat-count">3,910 titles</span>
+              <div class="cat-content">
+                <span class="cat-name">Business &amp; Finance</span>
+                <span class="cat-subs">Investing, Leadership, Marketing</span>
+              </div>
+              <div class="cat-footer"><span class="cat-action">Explore Category &rarr;</span></div>
             </div>
-            <div class="cat-content">
-              <span class="cat-name">Business & Finance</span>
-              <span class="cat-subs">Investing, Leadership, Marketing</span>
-            </div>
-            <div class="cat-footer">
-              <span class="cat-action">Explore Category &rarr;</span>
+            <div class="cat-art-panel">
+              <svg class="art-feather" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 5 C45 20, 55 40, 50 65 C45 85, 35 95, 30 115" stroke="#b8924a" stroke-width="1.2"
+                  fill="none" stroke-linecap="round" />
+                <path d="M30 5 C15 20, 5 40, 10 65 C15 85, 25 95, 30 115" stroke="#b8924a" stroke-width="1.2"
+                  fill="none" stroke-linecap="round" />
+                <path d="M30 20 C38 28, 42 40, 40 55" stroke="#c9a55a" stroke-width="0.8" fill="none"
+                  stroke-linecap="round" opacity="0.7" />
+                <path d="M30 20 C22 28, 18 40, 20 55" stroke="#c9a55a" stroke-width="0.8" fill="none"
+                  stroke-linecap="round" opacity="0.7" />
+                <path d="M30 35 C36 40, 38 50, 36 62" stroke="#c9a55a" stroke-width="0.6" fill="none"
+                  stroke-linecap="round" opacity="0.6" />
+                <path d="M30 35 C24 40, 22 50, 24 62" stroke="#c9a55a" stroke-width="0.6" fill="none"
+                  stroke-linecap="round" opacity="0.6" />
+                <line x1="30" y1="95" x2="30" y2="115" stroke="#8b6a2e" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <svg class="art-book" viewBox="0 0 70 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="5" width="46" height="44" rx="2" stroke="#b8924a" stroke-width="1.3"
+                  fill="rgba(196,162,75,0.06)" />
+                <line x1="14" y1="5" x2="14" y2="49" stroke="#b8924a" stroke-width="2" stroke-linecap="round" />
+                <rect x="8" y="5" width="6" height="44" rx="1" fill="rgba(139,94,60,0.12)" stroke="#8b5e3c"
+                  stroke-width="0.8" />
+                <line x1="22" y1="16" x2="48" y2="16" stroke="#c9a55a" stroke-width="0.9" opacity="0.7" />
+                <line x1="22" y1="22" x2="48" y2="22" stroke="#c9a55a" stroke-width="0.9" opacity="0.7" />
+                <line x1="22" y1="28" x2="42" y2="28" stroke="#c9a55a" stroke-width="0.9" opacity="0.5" />
+                <line x1="22" y1="34" x2="45" y2="34" stroke="#c9a55a" stroke-width="0.9" opacity="0.5" />
+                <rect x="28" y="40" width="14" height="8" rx="1" stroke="#b8924a" stroke-width="0.8"
+                  fill="rgba(196,162,75,0.1)" />
+              </svg>
+              <div class="art-dots"><span></span><span></span><span></span></div>
             </div>
           </a>
 
           <!-- Self-Help & Wellness -->
-          <a href="#" class="cat-tile has-image"
-            style="background-image: url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=400');">
-            <div class="spine-dot"></div>
-            <div class="cat-header">
-              <div class="cat-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path
-                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                </svg>
+          <a href="#" class="cat-tile">
+            <div class="cat-body">
+              <div class="spine-dot"></div>
+              <div class="cat-header">
+                <div class="cat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path
+                      d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                  </svg>
+                </div>
+                <span class="cat-count">2,455 titles</span>
               </div>
-              <span class="cat-count">2,455 titles</span>
+              <div class="cat-content">
+                <span class="cat-name">Self-Help &amp; Wellness</span>
+                <span class="cat-subs">Productivity, Mindset, Growth</span>
+              </div>
+              <div class="cat-footer"><span class="cat-action">Explore Category &rarr;</span></div>
             </div>
-            <div class="cat-content">
-              <span class="cat-name">Self-Help & Wellness</span>
-              <span class="cat-subs">Productivity, Mindset, Growth</span>
-            </div>
-            <div class="cat-footer">
-              <span class="cat-action">Explore Category &rarr;</span>
+            <div class="cat-art-panel">
+              <svg class="art-feather" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 5 C45 20, 55 40, 50 65 C45 85, 35 95, 30 115" stroke="#b8924a" stroke-width="1.2"
+                  fill="none" stroke-linecap="round" />
+                <path d="M30 5 C15 20, 5 40, 10 65 C15 85, 25 95, 30 115" stroke="#b8924a" stroke-width="1.2"
+                  fill="none" stroke-linecap="round" />
+                <path d="M30 20 C38 28, 42 40, 40 55" stroke="#c9a55a" stroke-width="0.8" fill="none"
+                  stroke-linecap="round" opacity="0.7" />
+                <path d="M30 20 C22 28, 18 40, 20 55" stroke="#c9a55a" stroke-width="0.8" fill="none"
+                  stroke-linecap="round" opacity="0.7" />
+                <path d="M30 35 C36 40, 38 50, 36 62" stroke="#c9a55a" stroke-width="0.6" fill="none"
+                  stroke-linecap="round" opacity="0.6" />
+                <path d="M30 35 C24 40, 22 50, 24 62" stroke="#c9a55a" stroke-width="0.6" fill="none"
+                  stroke-linecap="round" opacity="0.6" />
+                <line x1="30" y1="95" x2="30" y2="115" stroke="#8b6a2e" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <svg class="art-book" viewBox="0 0 70 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="5" width="46" height="44" rx="2" stroke="#b8924a" stroke-width="1.3"
+                  fill="rgba(196,162,75,0.06)" />
+                <line x1="14" y1="5" x2="14" y2="49" stroke="#b8924a" stroke-width="2" stroke-linecap="round" />
+                <rect x="8" y="5" width="6" height="44" rx="1" fill="rgba(139,94,60,0.12)" stroke="#8b5e3c"
+                  stroke-width="0.8" />
+                <line x1="22" y1="16" x2="48" y2="16" stroke="#c9a55a" stroke-width="0.9" opacity="0.7" />
+                <line x1="22" y1="22" x2="48" y2="22" stroke="#c9a55a" stroke-width="0.9" opacity="0.7" />
+                <line x1="22" y1="28" x2="42" y2="28" stroke="#c9a55a" stroke-width="0.9" opacity="0.5" />
+              </svg>
+              <div class="art-dots"><span></span><span></span><span></span></div>
             </div>
           </a>
 
           <!-- Children's Books -->
-          <a href="#" class="cat-tile has-image"
-            style="background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&q=80&w=400');">
-            <div class="spine-dot"></div>
-            <div class="cat-header">
-              <div class="cat-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <polygon
-                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg>
+          <a href="#" class="cat-tile">
+            <div class="cat-body">
+              <div class="spine-dot"></div>
+              <div class="cat-header">
+                <div class="cat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </div>
+                <span class="cat-count">4,870 titles</span>
               </div>
-              <span class="cat-count">4,870 titles</span>
+              <div class="cat-content">
+                <span class="cat-name">Children's Books</span>
+                <span class="cat-subs">Picture Books, Early Readers, Young Adult</span>
+              </div>
+              <div class="cat-footer"><span class="cat-action">Explore Category &rarr;</span></div>
             </div>
-            <div class="cat-content">
-              <span class="cat-name">Children's Books</span>
-              <span class="cat-subs">Picture Books, Early Readers, Young Adult</span>
-            </div>
-            <div class="cat-footer">
-              <span class="cat-action">Explore Category &rarr;</span>
+            <div class="cat-art-panel">
+              <svg class="art-feather" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 5 C45 20, 55 40, 50 65 C45 85, 35 95, 30 115" stroke="#b8924a" stroke-width="1.2"
+                  fill="none" stroke-linecap="round" />
+                <path d="M30 5 C15 20, 5 40, 10 65 C15 85, 25 95, 30 115" stroke="#b8924a" stroke-width="1.2"
+                  fill="none" stroke-linecap="round" />
+                <path d="M30 20 C38 28, 42 40, 40 55" stroke="#c9a55a" stroke-width="0.8" fill="none"
+                  stroke-linecap="round" opacity="0.7" />
+                <path d="M30 20 C22 28, 18 40, 20 55" stroke="#c9a55a" stroke-width="0.8" fill="none"
+                  stroke-linecap="round" opacity="0.7" />
+                <line x1="30" y1="95" x2="30" y2="115" stroke="#8b6a2e" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <svg class="art-book" viewBox="0 0 70 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="5" width="46" height="44" rx="2" stroke="#b8924a" stroke-width="1.3"
+                  fill="rgba(196,162,75,0.06)" />
+                <line x1="14" y1="5" x2="14" y2="49" stroke="#b8924a" stroke-width="2" stroke-linecap="round" />
+                <rect x="8" y="5" width="6" height="44" rx="1" fill="rgba(139,94,60,0.12)" stroke="#8b5e3c"
+                  stroke-width="0.8" />
+                <line x1="22" y1="16" x2="48" y2="16" stroke="#c9a55a" stroke-width="0.9" opacity="0.7" />
+                <line x1="22" y1="22" x2="48" y2="22" stroke="#c9a55a" stroke-width="0.9" opacity="0.7" />
+              </svg>
+              <div class="art-dots"><span></span><span></span><span></span></div>
             </div>
           </a>
 
           <!-- Academic & Reference -->
-          <a href="#" class="cat-tile has-image"
-            style="background-image: url('https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&q=80&w=400');">
-            <div class="spine-dot"></div>
-            <div class="cat-header">
-              <div class="cat-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                  <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" />
-                </svg>
+          <a href="#" class="cat-tile">
+            <div class="cat-body">
+              <div class="spine-dot"></div>
+              <div class="cat-header">
+                <div class="cat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                    <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" />
+                  </svg>
+                </div>
+                <span class="cat-count">1,980 titles</span>
               </div>
-              <span class="cat-count">1,980 titles</span>
+              <div class="cat-content">
+                <span class="cat-name">Academic &amp; Reference</span>
+                <span class="cat-subs">Textbooks, Professional, Science</span>
+              </div>
+              <div class="cat-footer"><span class="cat-action">Explore Category &rarr;</span></div>
             </div>
-            <div class="cat-content">
-              <span class="cat-name">Academic & Reference</span>
-              <span class="cat-subs">Textbooks, Professional, Science</span>
-            </div>
-            <div class="cat-footer">
-              <span class="cat-action">Explore Category &rarr;</span>
+            <div class="cat-art-panel">
+              <svg class="art-feather" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 5 C45 20, 55 40, 50 65 C45 85, 35 95, 30 115" stroke="#b8924a" stroke-width="1.2"
+                  fill="none" stroke-linecap="round" />
+                <path d="M30 5 C15 20, 5 40, 10 65 C15 85, 25 95, 30 115" stroke="#b8924a" stroke-width="1.2"
+                  fill="none" stroke-linecap="round" />
+                <path d="M30 20 C38 28, 42 40, 40 55" stroke="#c9a55a" stroke-width="0.8" fill="none"
+                  stroke-linecap="round" opacity="0.7" />
+                <path d="M30 20 C22 28, 18 40, 20 55" stroke="#c9a55a" stroke-width="0.8" fill="none"
+                  stroke-linecap="round" opacity="0.7" />
+                <line x1="30" y1="95" x2="30" y2="115" stroke="#8b6a2e" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <svg class="art-book" viewBox="0 0 70 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="5" width="46" height="44" rx="2" stroke="#b8924a" stroke-width="1.3"
+                  fill="rgba(196,162,75,0.06)" />
+                <line x1="14" y1="5" x2="14" y2="49" stroke="#b8924a" stroke-width="2" stroke-linecap="round" />
+                <rect x="8" y="5" width="6" height="44" rx="1" fill="rgba(139,94,60,0.12)" stroke="#8b5e3c"
+                  stroke-width="0.8" />
+                <line x1="22" y1="16" x2="48" y2="16" stroke="#c9a55a" stroke-width="0.9" opacity="0.7" />
+                <line x1="22" y1="22" x2="48" y2="22" stroke="#c9a55a" stroke-width="0.9" opacity="0.7" />
+                <line x1="22" y1="28" x2="42" y2="28" stroke="#c9a55a" stroke-width="0.9" opacity="0.5" />
+              </svg>
+              <div class="art-dots"><span></span><span></span><span></span></div>
             </div>
           </a>
 
           <!-- Regional Language -->
-          <a href="#" class="cat-tile has-image"
-            style="background-image: url('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=400');">
-            <div class="spine-dot"></div>
-            <div class="cat-header">
-              <div class="cat-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10" />
-                  <line x1="2" y1="12" x2="22" y2="12" />
-                  <path
-                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                </svg>
+          <a href="#" class="cat-tile">
+            <div class="cat-body">
+              <div class="spine-dot"></div>
+              <div class="cat-header">
+                <div class="cat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path
+                      d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                </div>
+                <span class="cat-count">2,140 titles</span>
               </div>
-              <span class="cat-count">2,140 titles</span>
+              <div class="cat-content">
+                <span class="cat-name">Regional Language</span>
+                <span class="cat-subs">Hindi, Tamil, Bengali, Marathi</span>
+              </div>
+              <div class="cat-footer"><span class="cat-action">Explore Category &rarr;</span></div>
             </div>
-            <div class="cat-content">
-              <span class="cat-name">Regional Language</span>
-              <span class="cat-subs">Hindi, Tamil, Bengali, Marathi</span>
-            </div>
-            <div class="cat-footer">
-              <span class="cat-action">Explore Category &rarr;</span>
+            <div class="cat-art-panel">
+              <svg class="art-feather" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 5 C45 20, 55 40, 50 65 C45 85, 35 95, 30 115" stroke="#b8924a" stroke-width="1.2"
+                  fill="none" stroke-linecap="round" />
+                <path d="M30 5 C15 20, 5 40, 10 65 C15 85, 25 95, 30 115" stroke="#b8924a" stroke-width="1.2"
+                  fill="none" stroke-linecap="round" />
+                <path d="M30 20 C38 28, 42 40, 40 55" stroke="#c9a55a" stroke-width="0.8" fill="none"
+                  stroke-linecap="round" opacity="0.7" />
+                <path d="M30 20 C22 28, 18 40, 20 55" stroke="#c9a55a" stroke-width="0.8" fill="none"
+                  stroke-linecap="round" opacity="0.7" />
+                <line x1="30" y1="95" x2="30" y2="115" stroke="#8b6a2e" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <svg class="art-book" viewBox="0 0 70 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="5" width="46" height="44" rx="2" stroke="#b8924a" stroke-width="1.3"
+                  fill="rgba(196,162,75,0.06)" />
+                <line x1="14" y1="5" x2="14" y2="49" stroke="#b8924a" stroke-width="2" stroke-linecap="round" />
+                <rect x="8" y="5" width="6" height="44" rx="1" fill="rgba(139,94,60,0.12)" stroke="#8b5e3c"
+                  stroke-width="0.8" />
+                <line x1="22" y1="16" x2="48" y2="16" stroke="#c9a55a" stroke-width="0.9" opacity="0.7" />
+                <line x1="22" y1="22" x2="48" y2="22" stroke="#c9a55a" stroke-width="0.9" opacity="0.7" />
+              </svg>
+              <div class="art-dots"><span></span><span></span><span></span></div>
             </div>
           </a>
 
           <!-- Comics & Graphic Novels -->
-          <a href="#" class="cat-tile has-image"
-            style="background-image: url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&q=80&w=400');">
-            <div class="spine-dot"></div>
-            <div class="cat-header">
-              <div class="cat-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                </svg>
+          <a href="#" class="cat-tile">
+            <div class="cat-body">
+              <div class="spine-dot"></div>
+              <div class="cat-header">
+                <div class="cat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </div>
+                <span class="cat-count">980 titles</span>
               </div>
-              <span class="cat-count">980 titles</span>
+              <div class="cat-content">
+                <span class="cat-name">Comics &amp; Graphic Novels</span>
+                <span class="cat-subs">Manga, Superheroes, Indie Comics</span>
+              </div>
+              <div class="cat-footer"><span class="cat-action">Explore Category &rarr;</span></div>
             </div>
-            <div class="cat-content">
-              <span class="cat-name">Comics & Graphic Novels</span>
-              <span class="cat-subs">Manga, Superheroes, Indie Comics</span>
-            </div>
-            <div class="cat-footer">
-              <span class="cat-action">Explore Category &rarr;</span>
+            <div class="cat-art-panel">
+              <svg class="art-feather" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 5 C45 20, 55 40, 50 65 C45 85, 35 95, 30 115" stroke="#b8924a" stroke-width="1.2"
+                  fill="none" stroke-linecap="round" />
+                <path d="M30 5 C15 20, 5 40, 10 65 C15 85, 25 95, 30 115" stroke="#b8924a" stroke-width="1.2"
+                  fill="none" stroke-linecap="round" />
+                <path d="M30 20 C38 28, 42 40, 40 55" stroke="#c9a55a" stroke-width="0.8" fill="none"
+                  stroke-linecap="round" opacity="0.7" />
+                <path d="M30 20 C22 28, 18 40, 20 55" stroke="#c9a55a" stroke-width="0.8" fill="none"
+                  stroke-linecap="round" opacity="0.7" />
+                <line x1="30" y1="95" x2="30" y2="115" stroke="#8b6a2e" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <svg class="art-book" viewBox="0 0 70 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="5" width="46" height="44" rx="2" stroke="#b8924a" stroke-width="1.3"
+                  fill="rgba(196,162,75,0.06)" />
+                <line x1="14" y1="5" x2="14" y2="49" stroke="#b8924a" stroke-width="2" stroke-linecap="round" />
+                <rect x="8" y="5" width="6" height="44" rx="1" fill="rgba(139,94,60,0.12)" stroke="#8b5e3c"
+                  stroke-width="0.8" />
+                <line x1="22" y1="16" x2="48" y2="16" stroke="#c9a55a" stroke-width="0.9" opacity="0.7" />
+                <line x1="22" y1="22" x2="48" y2="22" stroke="#c9a55a" stroke-width="0.9" opacity="0.7" />
+              </svg>
+              <div class="art-dots"><span></span><span></span><span></span></div>
             </div>
           </a>
 
           <!-- Rare & Collectible -->
-          <a href="#" class="cat-tile has-image"
-            style="background-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=400');">
-            <div class="spine-dot"></div>
-            <div class="cat-header">
-              <div class="cat-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
+          <a href="#" class="cat-tile">
+            <div class="cat-body">
+              <div class="spine-dot"></div>
+              <div class="cat-header">
+                <div class="cat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                </div>
+                <span class="cat-count">640 titles</span>
               </div>
-              <span class="cat-count">640 titles</span>
+              <div class="cat-content">
+                <span class="cat-name">Rare &amp; Collectible</span>
+                <span class="cat-subs">First Editions, Signed Copies, Out of Print</span>
+              </div>
+              <div class="cat-footer"><span class="cat-action">Explore Category &rarr;</span></div>
             </div>
-            <div class="cat-content">
-              <span class="cat-name">Rare & Collectible</span>
-              <span class="cat-subs">First Editions, Signed Copies, Out of Print</span>
-            </div>
-            <div class="cat-footer">
-              <span class="cat-action">Explore Category &rarr;</span>
+            <div class="cat-art-panel">
+              <svg class="art-feather" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 5 C45 20, 55 40, 50 65 C45 85, 35 95, 30 115" stroke="#b8924a" stroke-width="1.2"
+                  fill="none" stroke-linecap="round" />
+                <path d="M30 5 C15 20, 5 40, 10 65 C15 85, 25 95, 30 115" stroke="#b8924a" stroke-width="1.2"
+                  fill="none" stroke-linecap="round" />
+                <path d="M30 20 C38 28, 42 40, 40 55" stroke="#c9a55a" stroke-width="0.8" fill="none"
+                  stroke-linecap="round" opacity="0.7" />
+                <path d="M30 20 C22 28, 18 40, 20 55" stroke="#c9a55a" stroke-width="0.8" fill="none"
+                  stroke-linecap="round" opacity="0.7" />
+                <line x1="30" y1="95" x2="30" y2="115" stroke="#8b6a2e" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <svg class="art-book" viewBox="0 0 70 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="5" width="46" height="44" rx="2" stroke="#b8924a" stroke-width="1.3"
+                  fill="rgba(196,162,75,0.06)" />
+                <line x1="14" y1="5" x2="14" y2="49" stroke="#b8924a" stroke-width="2" stroke-linecap="round" />
+                <rect x="8" y="5" width="6" height="44" rx="1" fill="rgba(139,94,60,0.12)" stroke="#8b5e3c"
+                  stroke-width="0.8" />
+                <line x1="22" y1="16" x2="48" y2="16" stroke="#c9a55a" stroke-width="0.9" opacity="0.7" />
+                <line x1="22" y1="22" x2="48" y2="22" stroke="#c9a55a" stroke-width="0.9" opacity="0.7" />
+                <line x1="22" y1="28" x2="42" y2="28" stroke="#c9a55a" stroke-width="0.9" opacity="0.5" />
+                <line x1="22" y1="34" x2="45" y2="34" stroke="#c9a55a" stroke-width="0.9" opacity="0.5" />
+                <rect x="28" y="40" width="14" height="8" rx="1" stroke="#b8924a" stroke-width="0.8"
+                  fill="rgba(196,162,75,0.1)" />
+              </svg>
+              <div class="art-dots"><span></span><span></span><span></span></div>
             </div>
           </a>
 
@@ -848,7 +1079,7 @@
 
           <div class="book-card">
             <div class="book-cover"
-              style="background-image: url('https://images.unsplash.com/photo-1486873249359-2731bd6dafc7?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
+              style="background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
               <div class="cover-overlay"></div>
               <div class="shine"></div>
               <div class="spine-edge"></div>
@@ -1037,7 +1268,7 @@
 
           <div class="book-card">
             <div class="book-cover"
-              style="background-image: url('https://images.unsplash.com/photo-1472214222541-d510753a4707?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
+              style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
               <div class="cover-overlay"></div>
               <div class="shine"></div>
               <div class="spine-edge"></div>
@@ -1125,7 +1356,7 @@
 
           <div class="book-card">
             <div class="book-cover"
-              style="background-image: url('https://images.unsplash.com/photo-1554135668-517fb75567ae?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
+              style="background-image: url('https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&q=80&w=400'); background-size: cover; background-position: center;">
               <div class="cover-overlay"></div>
               <div class="shine"></div>
               <div class="spine-edge"></div>
@@ -1244,7 +1475,7 @@
     </section>
 
     <!-- TOP PUBLISHERS -->
-    <section>
+    <section id="top-publishers">
       <div class="container">
         <div class="section-head">
           <div>
@@ -1516,19 +1747,6 @@
             <div><span class="preview-pill mag-preview-trigger" data-id="the-regionalist">Preview 6 pages free</span>
               <div class="mag-title">The Regionalist</div>
               <div class="mag-sub">Vernacular literature & essays</div>
-            </div>
-          </a>
-
-          <!-- Specialised & Niche (Art of Floral) -->
-          <a href="#" class="mag-card" data-id="art-of-flora" data-categories="niche"
-            style="background-image: url('art_of_f.png'); background-size: contain; background-repeat: no-repeat; background-position: center; background-color: #FAF6EF;">
-            <div class="mag-overlay"
-              style="background: linear-gradient(180deg, rgba(22, 33, 61, 0.1) 0%, rgba(22, 33, 61, 0.75) 100%);">
-            </div>
-            <div class="shine"></div><span class="issue">Issue 12 &middot; Quarterly</span>
-            <div><span class="preview-pill mag-preview-trigger" data-id="art-of-flora">Preview 6 pages free</span>
-              <div class="mag-title">Art of Floral</div>
-              <div class="mag-sub">Traditional motifs & folk patterns</div>
             </div>
           </a>
         </div>
@@ -3193,7 +3411,7 @@
       }
     });
   </script>
-    <script>
+  <script>
     // Reveal elements on scroll
     const reveals = document.querySelectorAll('.reveal-on-scroll');
     const revealer = new IntersectionObserver((entries) => {
@@ -3217,6 +3435,84 @@
       });
     }, { threshold: 0.1 });
     gridItems.forEach(el => itemRevealer.observe(el));
+  </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const book = document.querySelector('.flip-book');
+      const page1 = document.getElementById('page-1');
+      const page2 = document.getElementById('page-2');
+      const page3 = document.getElementById('page-3');
+      const page4 = document.getElementById('page-4');
+
+      if (!book || !page1 || !page2 || !page3 || !page4) return;
+
+      function runBookCycle() {
+        // Step 0: Ensure everything is closed initially
+        book.classList.remove('book-opened');
+        page1.classList.remove('flipped');
+        page2.classList.remove('flipped');
+        page3.classList.remove('flipped');
+        page4.classList.remove('flipped');
+
+        // Step 1: Open Cover (after 2s)
+        setTimeout(() => {
+          book.classList.add('book-opened');
+
+          // Step 2: Flip Page 1 (after 3.5s)
+          setTimeout(() => {
+            page1.classList.add('flipped');
+
+            // Step 3: Flip Page 2 (after 3.5s)
+            setTimeout(() => {
+              page2.classList.add('flipped');
+
+              // Step 4: Flip Page 3 (after 3.5s)
+              setTimeout(() => {
+                page3.classList.add('flipped');
+
+                // Step 5: Flip Page 4 (after 3.5s)
+                setTimeout(() => {
+                  page4.classList.add('flipped');
+
+                  // Step 6: Close Book sequentially (after 4.5s of reading last spread)
+                  setTimeout(() => {
+                    // Unflip Page 4
+                    page4.classList.remove('flipped');
+
+                    setTimeout(() => {
+                      // Unflip Page 3
+                      page3.classList.remove('flipped');
+
+                      setTimeout(() => {
+                        // Unflip Page 2
+                        page2.classList.remove('flipped');
+
+                        setTimeout(() => {
+                          // Unflip Page 1
+                          page1.classList.remove('flipped');
+
+                          setTimeout(() => {
+                            // Close Cover
+                            book.classList.remove('book-opened');
+
+                            // Restart cycle after cover is completely closed (after 3s)
+                            setTimeout(runBookCycle, 3000);
+                          }, 1000);
+                        }, 500);
+                      }, 500);
+                    }, 500);
+                  }, 4500);
+
+                }, 3500);
+              }, 3500);
+            }, 3500);
+          }, 3500);
+        }, 2000);
+      }
+
+      // Start the cycle on load
+      runBookCycle();
+    });
   </script>
 </body>
 
