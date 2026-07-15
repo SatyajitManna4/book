@@ -5,7 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Careers at Uniself</title>
-  <link rel="stylesheet" href="style.css">
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style_artistic.css">
 </head>
 
 <body>
@@ -67,7 +72,7 @@
 
   <main id="main">
 
-    <section class="page-hero">
+    <section class="page-hero reveal-on-scroll">
       <div class="container">
         <p class="breadcrumb"><a href="home.html">Home</a> / Careers</p>
         <h1>Help readers find their next book. From the inside.</h1>
@@ -79,7 +84,7 @@
     </section>
 
     <!-- WHY JOIN -->
-    <section id="culture">
+    <section class="reveal-on-scroll" id="culture">
       <div class="container">
         <div class="section-head" style="margin-bottom: 40px;">
           <div>
@@ -139,7 +144,7 @@
     </section>
 
     <!-- LIFE / STATS -->
-    <section class="section-alt">
+    <section class="section-alt reveal-on-scroll">
       <div class="container">
         <div class="stats-card-row">
           <div class="stat-block"><b>34</b><span>Team members</span></div>
@@ -151,7 +156,7 @@
     </section>
 
     <!-- OPEN ROLES -->
-    <section id="openings">
+    <section class="reveal-on-scroll" id="openings">
       <div class="container">
         <div class="section-head" style="margin-bottom: 30px;">
           <div>
@@ -291,7 +296,7 @@
     </section>
 
     <!-- CTA -->
-    <section style="padding-top:0;">
+    <section class="reveal-on-scroll" style="padding-top:0;">
       <div class="container">
         <div class="newsletter">
           <div>
@@ -405,6 +410,31 @@
     });
   </script>
   <script src="wishlist.js"></script>
+    <script>
+    // Reveal elements on scroll
+    const reveals = document.querySelectorAll('.reveal-on-scroll');
+    const revealer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => revealer.observe(el));
+
+    // Grid items stagger
+    const gridItems = document.querySelectorAll('.grid-item');
+    const itemRevealer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          itemRevealer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    gridItems.forEach(el => itemRevealer.observe(el));
+  </script>
 </body>
 
 </html>
