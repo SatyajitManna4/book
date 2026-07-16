@@ -1497,23 +1497,34 @@ section:nth-child(even) {
   z-index: 2;
 }
 
-.wishlist-btn:hover,
-.wishlist-btn.active {
-  background: rgba(168, 92, 79, 0.9);
+.wishlist-btn:hover {
+  background: rgba(0, 0, 0, 0.6);
   transform: scale(1.15);
+}
+
+.wishlist-btn.active {
+  background: rgba(0, 0, 0, 0.45);
+  transform: scale(1.1);
 }
 
 .wishlist-btn svg {
   width: 18px;
   height: 18px;
   stroke: var(--white);
-  stroke-width: 1.8;
+  stroke-width: 2.2;
   fill: none;
+  transition: all 0.3s ease;
 }
 
 .wishlist-btn.active svg {
-  fill: var(--white);
-  stroke: var(--white);
+  fill: var(--coral) !important;
+  stroke: var(--coral) !important;
+  filter: drop-shadow(0 2px 6px rgba(168, 92, 79, 0.6));
+}
+
+.wishlist-btn svg path {
+  stroke: inherit;
+  fill: inherit;
 }
 
 .genre-tag {

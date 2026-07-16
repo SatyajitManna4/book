@@ -119,10 +119,6 @@ document.addEventListener('DOMContentLoaded', () => {
         
         if (isWishlisted) {
           btn.classList.add('active');
-          if (svgPath) {
-            svgPath.setAttribute('fill', 'var(--coral)');
-            svgPath.setAttribute('stroke', 'var(--coral)');
-          }
         }
 
         // Toggle Wishlist handler
@@ -131,22 +127,16 @@ document.addEventListener('DOMContentLoaded', () => {
           
           const index = wishlist.findIndex(item => item.title === bookInfo.title);
           
-          if (svgPath) {
-            if (index === -1) {
-              // Add to wishlist
-              wishlist.push(bookInfo);
-              btn.classList.add('active');
-              svgPath.setAttribute('fill', 'var(--coral)');
-              svgPath.setAttribute('stroke', 'var(--coral)');
-              showToast(`"${bookInfo.title}" added to wishlist`);
-            } else {
-              // Remove from wishlist
-              wishlist.splice(index, 1);
-              btn.classList.remove('active');
-              svgPath.setAttribute('fill', 'none');
-              svgPath.setAttribute('stroke', 'var(--coral)');
-              showToast(`Removed from wishlist`, false);
-            }
+          if (index === -1) {
+            // Add to wishlist
+            wishlist.push(bookInfo);
+            btn.classList.add('active');
+            showToast(`"${bookInfo.title}" added to wishlist`);
+          } else {
+            // Remove from wishlist
+            wishlist.splice(index, 1);
+            btn.classList.remove('active');
+            showToast(`Removed from wishlist`, false);
           }
 
           // Save state and update count
