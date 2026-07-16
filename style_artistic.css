@@ -60,7 +60,8 @@ html {
 
 body {
   margin: 0;
-  padding-left: 210px; /* offset for fixed left sidebar */
+  padding-left: 210px;
+  /* offset for fixed left sidebar */
   background: var(--parchment);
   color: var(--ink);
   font-family: 'Lora', serif;
@@ -222,7 +223,8 @@ a:hover {
   padding: 16px 0;
   position: sticky;
   top: 0;
-  z-index: 99; /* above sidebar z-index: 98 */
+  z-index: 99;
+  /* above sidebar z-index: 98 */
   backdrop-filter: blur(8px);
   box-shadow: 0 2px 6px rgba(42, 31, 24, 0.08);
 }
@@ -1190,7 +1192,7 @@ section:nth-child(even) {
 }
 
 .cat-tile:hover {
-  box-shadow: 0 10px 32px rgba(187, 163, 116, 0.28), 0 2px 8px rgba(0,0,0,0.06);
+  box-shadow: 0 10px 32px rgba(187, 163, 116, 0.28), 0 2px 8px rgba(0, 0, 0, 0.06);
   transform: translateY(-5px);
   border-color: #c4a24b;
 }
@@ -1228,9 +1230,9 @@ section:nth-child(even) {
   position: relative;
   border-left: 1px solid rgba(187, 163, 116, 0.22);
   background: linear-gradient(180deg,
-    rgba(250, 246, 239, 0.60) 0%,
-    rgba(245, 238, 220, 0.85) 50%,
-    rgba(250, 246, 239, 0.60) 100%);
+      rgba(250, 246, 239, 0.60) 0%,
+      rgba(245, 238, 220, 0.85) 50%,
+      rgba(250, 246, 239, 0.60) 100%);
   overflow: hidden;
   transition: background 0.4s ease, border-color 0.4s ease;
 }
@@ -1251,9 +1253,9 @@ section:nth-child(even) {
 
 .cat-tile:hover .cat-art-panel {
   background: linear-gradient(180deg,
-    rgba(250, 246, 239, 0.75) 0%,
-    rgba(245, 235, 210, 0.95) 50%,
-    rgba(250, 246, 239, 0.75) 100%);
+      rgba(250, 246, 239, 0.75) 0%,
+      rgba(245, 235, 210, 0.95) 50%,
+      rgba(250, 246, 239, 0.75) 100%);
   border-left-color: rgba(196, 162, 75, 0.5);
 }
 
@@ -1314,9 +1316,21 @@ section:nth-child(even) {
 .cat-tile:hover .art-dots span {
   opacity: 1;
 }
-.cat-tile:hover .art-dots span:nth-child(1) { transform: scale(1.3); transition-delay: 0ms; }
-.cat-tile:hover .art-dots span:nth-child(2) { transform: scale(1.5); transition-delay: 60ms; }
-.cat-tile:hover .art-dots span:nth-child(3) { transform: scale(1.3); transition-delay: 120ms; }
+
+.cat-tile:hover .art-dots span:nth-child(1) {
+  transform: scale(1.3);
+  transition-delay: 0ms;
+}
+
+.cat-tile:hover .art-dots span:nth-child(2) {
+  transform: scale(1.5);
+  transition-delay: 60ms;
+}
+
+.cat-tile:hover .art-dots span:nth-child(3) {
+  transform: scale(1.3);
+  transition-delay: 120ms;
+}
 
 
 /* Spine dot — gold mandala style */
@@ -1709,26 +1723,54 @@ section:nth-child(even) {
 }
 
 .author-card {
-  background: var(--white);
-  border: 1.5px solid var(--line);
+  background: #fbf8f3;
+  border: 1px solid rgba(196, 162, 75, 0.22);
   border-radius: var(--radius-md);
-  padding: 18px;
+  padding: 20px 18px;
   display: flex;
-  gap: 14px;
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  gap: 16px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(42, 31, 24, 0.04);
+}
+
+.author-card::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  right: -15px;
+  width: 50px;
+  height: 50px;
+  background-image: url('alpona_book_pattern.jpg');
+  background-size: 80px 80px;
+  background-repeat: no-repeat;
+  background-position: bottom right;
+  opacity: 0.04;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.4s ease;
 }
 
 .author-card:hover {
-  box-shadow: var(--shadow-lift);
-  transform: translateY(-3px);
+  background: var(--white);
   border-color: var(--gold);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(196, 162, 75, 0.15);
+}
+
+.author-card:hover::after {
+  opacity: 0.1;
+  transform: scale(1.1) translate(-2px, -2px);
 }
 
 .author-avatar {
-  width: 52px;
-  height: 52px;
-  min-width: 52px;
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
   border-radius: 50%;
+  border: 2px solid rgba(196, 162, 75, 0.3);
+  box-shadow: 0 2px 8px rgba(42, 31, 24, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1736,6 +1778,12 @@ section:nth-child(even) {
   font-size: 18px;
   font-weight: 700;
   color: var(--white);
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.author-card:hover .author-avatar {
+  border-color: var(--gold);
+  transform: scale(1.05);
 }
 
 .author-info {
@@ -1744,26 +1792,29 @@ section:nth-child(even) {
 
 .name {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
   color: var(--ink);
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
+  letter-spacing: 0.3px;
 }
 
 .role {
   font-family: 'Lora', serif;
-  font-size: 12px;
+  font-size: 12.5px;
+  font-style: italic;
   color: var(--rust);
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .count {
-  font-family: 'Lora', serif;
-  font-size: 11px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
   color: var(--ink-soft);
   display: block;
+  opacity: 0.8;
 }
 
 /* ========== MAGAZINE CARDS ========== */
@@ -1800,34 +1851,47 @@ section:nth-child(even) {
   position: relative;
   z-index: 2;
   align-self: flex-start;
-  background: rgba(0, 0, 0, 0.5);
-  color: var(--gold) !important;
-  backdrop-filter: blur(4px);
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--parchment) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: .08em;
-  padding: 4px 8px;
+  letter-spacing: .1em;
+  padding: 4px 10px;
   border-radius: var(--radius-sm, 4px);
+  transition: all 0.2s ease;
+}
+
+.mag-card:hover .issue {
+  background: var(--gold);
+  color: var(--ink) !important;
+  border-color: var(--gold);
 }
 
 .mag-card .mag-title {
   position: relative;
   z-index: 2;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 22px;
+  font-size: 23px;
   font-weight: 700;
   color: var(--white) !important;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 2px 8px rgba(42, 31, 24, 0.6);
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.25;
+  letter-spacing: 0.3px;
 }
 
 .mag-card .mag-sub {
   position: relative;
   z-index: 2;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.75) !important;
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.8) !important;
   margin-top: 6px;
 }
 
@@ -2428,7 +2492,7 @@ footer a:hover {
 }
 
 /* "Featured Shelves:" label */
-.ticker-header > span:first-child {
+.ticker-header>span:first-child {
   font-family: 'Cormorant Garamond', serif;
   font-size: 22px;
   font-weight: 700;
@@ -2461,6 +2525,7 @@ footer a:hover {
   border-color: rgba(255, 122, 106, 0.30);
   text-shadow: 0 0 12px rgba(255, 122, 106, 0.30);
 }
+
 .ticker-header-type:nth-child(2):hover {
   background: rgba(255, 122, 106, 0.18);
   border-color: rgba(255, 122, 106, 0.60);
@@ -2475,6 +2540,7 @@ footer a:hover {
   border-color: rgba(240, 184, 74, 0.30);
   text-shadow: 0 0 12px rgba(240, 184, 74, 0.30);
 }
+
 .ticker-header-type:nth-child(3):hover {
   background: rgba(240, 184, 74, 0.18);
   border-color: rgba(240, 184, 74, 0.60);
@@ -2489,6 +2555,7 @@ footer a:hover {
   border-color: rgba(94, 207, 160, 0.30);
   text-shadow: 0 0 12px rgba(94, 207, 160, 0.30);
 }
+
 .ticker-header-type:nth-child(4):hover {
   background: rgba(94, 207, 160, 0.18);
   border-color: rgba(94, 207, 160, 0.60);
@@ -2503,6 +2570,7 @@ footer a:hover {
   border-color: rgba(165, 184, 245, 0.30);
   text-shadow: 0 0 12px rgba(165, 184, 245, 0.30);
 }
+
 .ticker-header-type:nth-child(5):hover {
   background: rgba(165, 184, 245, 0.18);
   border-color: rgba(165, 184, 245, 0.60);
@@ -2521,8 +2589,17 @@ footer a:hover {
 }
 
 @keyframes dot-pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.4); opacity: 0.7; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.4);
+    opacity: 0.7;
+  }
 }
 
 .ticker-header-type .dot.coral {
@@ -2641,8 +2718,8 @@ footer a:hover {
 .review-card {
   position: relative;
   background-color: #FAF5EA !important;
-  background-image: 
-    linear-gradient(rgba(250, 245, 234, 0.88), rgba(250, 245, 234, 0.88)), 
+  background-image:
+    linear-gradient(rgba(250, 245, 234, 0.88), rgba(250, 245, 234, 0.88)),
     url('alpona_bg_pattern_2.jpg') !important;
   background-blend-mode: multiply !important;
   background-size: 420px 420px !important;
@@ -2653,7 +2730,7 @@ footer a:hover {
   min-width: calc((100% - 60px) / 3);
   /* 3 cards on desktop */
   box-sizing: border-box;
-  box-shadow: 
+  box-shadow:
     0 12px 28px rgba(42, 31, 24, 0.04),
     inset 0 0 40px rgba(166, 128, 55, 0.03) !important;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
@@ -2691,7 +2768,7 @@ footer a:hover {
 
 .review-card:hover {
   transform: translateY(-8px) scale(1.01) !important;
-  box-shadow: 
+  box-shadow:
     0 20px 40px rgba(42, 31, 24, 0.08),
     inset 0 0 50px rgba(166, 128, 55, 0.06) !important;
   border-color: rgba(196, 162, 75, 0.45) !important;
@@ -2897,47 +2974,46 @@ footer a:hover {
   padding: 8px 4px 20px 4px;
   margin-bottom: 30px;
   scrollbar-width: none;
-  /* Firefox */
   -ms-overflow-style: none;
-  /* IE and Edge */
   -webkit-overflow-scrolling: touch;
 }
 
 .mag-filters-container::-webkit-scrollbar {
   display: none;
-  /* Chrome, Safari, Opera */
 }
 
 .mag-filter-btn {
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.65);
+  background: rgba(42, 31, 24, 0.05);
+  border: 1px solid rgba(42, 31, 24, 0.15);
+  color: var(--ink-soft);
   padding: 8px 20px;
   border-radius: 30px;
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .mag-filter-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--white);
-  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(42, 31, 24, 0.1);
+  color: var(--ink);
+  border-color: rgba(42, 31, 24, 0.3);
   transform: translateY(-2px);
 }
 
 .mag-filter-btn.active {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--ink);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--parchment);
   font-weight: 600;
-  box-shadow: 0 4px 15px rgba(232, 163, 61, 0.3);
+  box-shadow: 0 4px 15px rgba(42, 31, 24, 0.2);
 }
 
 .mag-card {
+  border: 1px solid rgba(196, 162, 75, 0.15);
+  box-shadow: 0 4px 20px rgba(42, 31, 24, 0.06);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
@@ -2963,14 +3039,17 @@ footer a:hover {
   font-size: 9.5px;
   text-transform: uppercase;
   letter-spacing: .08em;
-  background: rgba(255, 255, 255, 0.18) !important;
+  background: rgba(255, 255, 255, 0.16) !important;
   color: var(--white) !important;
-  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px 10px;
   border-radius: 20px;
   cursor: pointer;
   transition: all 0.2s ease;
   display: inline-block;
   margin-bottom: 8px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .preview-pill:hover {
@@ -3460,11 +3539,10 @@ footer a:hover {
   width: 210px;
   z-index: 98;
   overflow-y: auto;
-  overflow-x: hidden;
-  padding-top: 130px; /* clears sticky main-nav */
+  overflow-x: visible; /* MUST be visible — overflow:hidden clips the flyout dropdowns */
+  padding-top: 130px;
   box-shadow: 4px 0 24px rgba(0,0,0,0.35);
   scrollbar-width: none;
-  /* Rich layered background: deep teal gradient + book/lotus/alpona art */
   background-image:
     linear-gradient(
       180deg,
@@ -3509,23 +3587,28 @@ footer a:hover {
 
 .spine-nav-divider {
   height: 1.5px;
-  background: linear-gradient(90deg, #d4a84b 0%, rgba(212,168,75,0.3) 60%, transparent 100%);
+  background: linear-gradient(90deg, #d4a84b 0%, rgba(212, 168, 75, 0.3) 60%, transparent 100%);
   border-radius: 2px;
 }
 
-.spine-nav>.container>ul {
+.spine-nav > .container > ul {
   display: flex;
   flex-direction: column;
   width: 100%;
+  overflow: visible; /* critical — lets flyout menus escape the container */
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .spine-nav>.container>ul::-webkit-scrollbar {
   display: none;
 }
 
-.spine-nav>.container>ul>li {
+.spine-nav > .container > ul > li {
   position: relative;
   width: 100%;
+  overflow: visible; /* allow flyouts to escape */
 }
 
 .spine-nav>.container>ul>li>a {
@@ -3540,7 +3623,7 @@ footer a:hover {
   white-space: nowrap;
   transition: all .2s;
   border-bottom: 1px solid rgba(187, 163, 116, 0.08);
-  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 .spine-nav>.container>ul>li>a::after {
@@ -3597,102 +3680,205 @@ footer a:hover {
 }
 
 /* =========================================================
-   DROPDOWN MENUS (Multi-Level / Nested Flyout)
+   DROPDOWN MENUS — Flyout from sidebar
+   Triggered via .is-open class set by JavaScript
    ========================================================= */
-/* Level 2 Dropdown (Parent Subcategories) */
+
+/* Level 2 Dropdown */
 .spine-nav .dropdown-menu {
-  position: absolute;
-  top: 0;
-  left: 100%; /* fly out to the right of sidebar */
-  background: #151f38;
-  min-width: 220px;
-  box-shadow: 6px 4px 24px rgba(0,0,0,0.45);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  border-top: none;
-  border-left: 2px solid var(--gold);
+  position: fixed;          /* fixed so it escapes ALL overflow clipping */
+  top: 0;                   /* positioned dynamically by JS */
+  left: 210px;              /* right edge of the sidebar */
+  min-width: 230px;
+  max-height: 70vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212,168,75,0.4) transparent;
+
+  /* Rich glassmorphism dark panel */
+  background: linear-gradient(
+    135deg,
+    rgba(12, 22, 48, 0.97) 0%,
+    rgba(20, 32, 62, 0.97) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    6px 0 40px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(212, 168, 75, 0.2),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+  border-radius: 0 12px 12px 0;
+  border-left: 2px solid #d4a84b;
+
+  /* Hidden by default */
   opacity: 0;
   visibility: hidden;
-  transform: translateX(10px);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
-  z-index: 1000;
-  padding: 8px 0;
+  pointer-events: none;
+  transform: translateX(-8px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+  z-index: 9999;
+  padding: 10px 0;
+  list-style: none;
 }
 
-.spine-nav>.container>ul>li:hover>.dropdown-menu {
+/* Show when .is-open is on the parent <li> */
+.spine-nav > .container > ul > li.is-open > .dropdown-menu {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translateX(0);
 }
 
-/* Level 2 Item List */
-.spine-nav .dropdown-menu li {
-  position: relative;
-  /* Anchor for level 3 submenu */
-  width: 100%;
+/* Keep open on hover too (desktop UX) */
+.spine-nav > .container > ul > li:hover > .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
 }
 
-/* Level 2 Links */
+/* Dropdown header label */
+.spine-nav .dropdown-menu::before {
+  content: attr(data-label);
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #d4a84b;
+  padding: 4px 18px 10px;
+  border-bottom: 1px solid rgba(212, 168, 75, 0.18);
+  margin-bottom: 4px;
+  opacity: 0.85;
+}
+
+/* Level 2 Item */
+.spine-nav .dropdown-menu li {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  list-style: none;
+}
+
+/* Level 2 Link */
 .spine-nav .dropdown-menu a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 20px;
+  padding: 11px 20px;
   font-size: 13px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  color: rgba(240, 235, 220, 0.82);
   white-space: nowrap;
-  transition: background 0.15s, color 0.15s;
+  transition: background 0.15s, color 0.15s, padding-left 0.15s;
   border-left: none !important;
-}
-
-.spine-nav .dropdown-menu a span {
-  font-size: 11px;
-  opacity: 0.6;
-  margin-left: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  text-decoration: none;
 }
 
 .spine-nav .dropdown-menu a:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--white);
+  background: rgba(212, 168, 75, 0.1);
+  color: #d4a84b;
+  padding-left: 24px;
 }
 
-/* Level 3 Sub-submenu (Sub-categories of subcategories) */
+.spine-nav .dropdown-menu a span {
+  font-size: 14px;
+  opacity: 0.45;
+  margin-left: 10px;
+  transition: opacity 0.15s, transform 0.15s;
+  flex-shrink: 0;
+}
+
+.spine-nav .dropdown-menu a:hover span {
+  opacity: 1;
+  color: #d4a84b;
+  transform: translateX(3px);
+}
+
+/* Divider between submenu groups */
+.spine-nav .dropdown-menu li.has-submenu > a {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.spine-nav .dropdown-menu li.has-submenu > a::after {
+  content: '›';
+  font-size: 18px;
+  margin-left: auto;
+  opacity: 0.45;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.spine-nav .dropdown-menu li.has-submenu:hover > a::after,
+.spine-nav .dropdown-menu li.has-submenu.is-open > a::after {
+  opacity: 1;
+  color: #d4a84b;
+  transform: translateX(3px);
+}
+
+/* =========================================================
+   LEVEL 3 — Sub-submenu (Flyout from Level 2)
+   ========================================================= */
 .spine-nav .dropdown-submenu {
-  position: absolute;
-  top: 0;
-  left: 100%;
-  /* Fly out to the right */
-  background: #1c2848;
-  /* slightly different contrast for level 3 depth */
-  min-width: 200px;
-  box-shadow: var(--shadow-card);
-  border-radius: var(--radius-sm);
-  border-left: 2px solid var(--gold);
+  position: fixed;          /* fixed to escape any overflow */
+  top: 0;                   /* set by JS */
+  left: 440px;              /* sidebar(210) + dropdown(230) */
+  min-width: 210px;
+  max-height: 60vh;
+  overflow-y: auto;
+
+  background: linear-gradient(
+    135deg,
+    rgba(18, 30, 58, 0.98) 0%,
+    rgba(28, 40, 72, 0.98) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    6px 0 36px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(212, 168, 75, 0.15),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+  border-radius: 0 10px 10px 0;
+  border-left: 2px solid rgba(212, 168, 75, 0.5);
+
   opacity: 0;
   visibility: hidden;
-  transform: translateX(10px);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
-  z-index: 1001;
-  padding: 6px 0;
+  pointer-events: none;
+  transform: translateX(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  z-index: 10000;
+  padding: 8px 0;
+  list-style: none;
 }
 
-.spine-nav .dropdown-menu li:hover>.dropdown-submenu {
+/* Show submenu on hover AND .is-open */
+.spine-nav .dropdown-menu li:hover > .dropdown-submenu,
+.spine-nav .dropdown-menu li.is-open > .dropdown-submenu {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translateX(0);
 }
 
 /* Level 3 Links */
 .spine-nav .dropdown-submenu a {
-  padding: 8px 20px;
+  display: block;
+  padding: 9px 18px;
   font-size: 12.5px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.75);
+  font-weight: 400;
+  color: rgba(220, 210, 190, 0.78);
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s, padding-left 0.15s;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  text-decoration: none;
+  list-style: none;
 }
 
 .spine-nav .dropdown-submenu a:hover {
-  color: var(--white);
-  background: rgba(255, 255, 255, 0.08);
+  color: #e8c87a;
+  background: rgba(212, 168, 75, 0.09);
+  padding-left: 24px;
 }
 
 
@@ -5443,33 +5629,36 @@ textarea.form-control {
 
 /* === APPENDED STYLES FOR MAGAZINES SECTION TEXT CONTRAST === */
 .mag-section {
-  background-image: 
-    linear-gradient(rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.88) 100%), 
-    url('alpona_bg_pattern_3.jpg') !important;
+  background-color: var(--parchment-2) !important;
+  background-image:
+    linear-gradient(rgba(236, 229, 210, 0.93) 0%, rgba(245, 239, 224, 0.95) 100%),
+    url('magazine_book.jpg') !important;
   background-size: 600px 600px !important;
   background-repeat: repeat !important;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .mag-section .eyebrow {
-  color: var(--gold);
+  color: var(--rust);
 }
 
 .mag-section .eyebrow::before {
-  background: var(--gold);
+  background: var(--rust);
 }
 
 .mag-section h2 {
-  color: var(--white);
+  color: var(--ink);
 }
 
 .mag-section .view-all {
-  color: var(--white) !important;
-  border-bottom: 2px solid var(--gold) !important;
+  color: var(--ink) !important;
+  border-bottom: 2px solid var(--rust) !important;
 }
 
 .mag-section .view-all:hover {
-  color: var(--gold-light) !important;
-  border-color: var(--gold-light) !important;
+  color: var(--rust) !important;
+  border-color: var(--gold) !important;
 }
 
 
@@ -5583,28 +5772,47 @@ textarea.form-control {
   border-bottom: 1px solid rgba(22, 33, 61, 0.05);
 }
 
+/* Book Spine — Left panel: shows the LEFT half of book_without alpona.jpg */
+.book-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  /* Seamlessly show left half of the full book image */
+  background-image: url('book_without alpona.jpg');
+  background-size: 200% 100%;
+  background-position: left center;
+  border-radius: 6px 0 0 6px;
+  box-shadow:
+    inset -10px 0 22px rgba(60, 30, 5, 0.45),
+    inset 4px 0 10px rgba(255, 220, 140, 0.15);
+  z-index: 0;
+  pointer-events: none;
+}
+
 .flip-book-wrapper {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px 0;
-  perspective: 2000px;
+  padding: 40px 0 60px 0;
+  perspective: 2500px;
 }
 
 .flip-book {
-  width: 380px;
-  height: 270px;
+  /* Portrait dimensions matching book_without alpona.jpg proportions */
+  width: 440px;
+  height: 530px;
   position: relative;
   transform-style: preserve-3d;
-  transform: rotateX(10deg) translateX(-95px);
-  /* Centered closed cover */
+  /* translateX(-110px) = half of the 220px cover half, so cover is centered when closed */
+  transform: rotateX(6deg) translateX(-110px);
   transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
   border-radius: 4px;
 }
 
 .flip-book.book-opened {
-  transform: rotateX(10deg) translateX(0);
-  /* Spine centered */
+  transform: rotateX(6deg) translateX(0);
 }
 
 /* Page stack underlay lines for realistic thick book look (Right side when open) */
@@ -5676,7 +5884,7 @@ textarea.form-control {
   backface-visibility: hidden;
   background-color: #FAF4D3;
   /* Aged yellow/saffron palm-leaf tone */
-  padding: 16px 14px;
+  padding: 22px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -5725,24 +5933,25 @@ textarea.form-control {
 
 /* Covers */
 .front-cover {
-  background-color: #8B1E0F;
-  /* Rich sacred crimson/vermilion red */
-  background-image: linear-gradient(135deg, rgba(139, 30, 15, 0.95), rgba(92, 17, 8, 0.98)), url('footer_bg_pattern.jpg');
-  background-size: cover;
-  background-position: center;
-  color: #F6EAC2;
-  border: 3.5px double #F6EAC2;
-  /* Sacred double gold-cream border */
+  /* RIGHT half of book_without alpona.jpg — seamlessly joins the spine panel */
+  background-color: #e8d9a8;
+  background-image: url('book_without alpona.jpg');
+  background-size: 200% 100%;
+  background-position: right center;
+  border: none;
   border-left: none;
   transform-origin: left center;
   z-index: 10;
   border-radius: 0 6px 6px 0;
-  box-shadow: inset 10px 0 20px rgba(0, 0, 0, 0.4);
+  box-shadow:
+    inset -10px 0 24px rgba(60, 30, 5, 0.3),
+    6px 8px 28px rgba(0, 0, 0, 0.3);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: 12px;
+  padding: 16px;
   transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
 }
 
 .flip-book.book-opened .front-cover {
@@ -5754,11 +5963,17 @@ textarea.form-control {
   width: 100%;
   height: 100%;
   left: 0;
-  background-color: #5c1108;
-  border: 3.5px double #bba374;
+  /* Back cover uses a warm parchment tone matching the image palette */
+  background-color: #d4b87a;
+  background-image:
+    linear-gradient(135deg, rgba(180, 140, 60, 0.6), rgba(140, 100, 30, 0.7)),
+    url('book_without alpona.jpg');
+  background-size: cover;
+  background-position: center;
+  border: none;
   border-radius: 6px;
   z-index: 1;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   transform: translateZ(-2px);
   opacity: 0;
   visibility: hidden;
@@ -5774,52 +5989,40 @@ textarea.form-control {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   text-align: center;
   width: 100%;
   height: 100%;
-  border: 1px dashed rgba(246, 234, 194, 0.6);
-  background-color: rgba(92, 17, 8, 0.85);
-  /* Vermilion overlay */
-  padding: 10px;
+  background: transparent;
+  padding: 20px 16px;
+  pointer-events: none;
 }
 
 .cover-logo-mark {
-  width: 50px;
-  height: 50px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  margin-bottom: 12px;
-  opacity: 0.9;
+  display: none;
+  /* image is the design — no logo mark needed */
 }
 
 .cover-design h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 18px;
-  color: #F6EAC2;
-  margin: 0 0 4px 0;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  display: none;
+  /* hidden — the book image itself is the cover design */
 }
 
 .cover-design .sub {
-  font-family: 'Space Mono', monospace;
-  font-size: 8px;
-  color: #FAF6EF;
-  opacity: 0.8;
-  letter-spacing: 1px;
+  display: none;
 }
 
 .cover-design .instruction {
-  font-size: 7.5px;
-  color: #FAF6EF;
-  margin-top: 20px;
-  letter-spacing: 0.5px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 9px;
+  color: rgba(50, 30, 5, 0.75);
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  border: 1px solid rgba(246, 234, 194, 0.5);
-  padding: 2px 6px;
+  border: 1px solid rgba(80, 50, 10, 0.3);
+  padding: 4px 12px;
   border-radius: 2px;
+  background: rgba(255, 248, 225, 0.55);
+  backdrop-filter: blur(2px);
 }
 
 /* Page Content */
@@ -5832,42 +6035,41 @@ textarea.form-control {
 
 .page-art {
   width: 100%;
-  height: 40px;
+  height: 70px;
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-  opacity: 0.25;
-  margin-bottom: 5px;
+  opacity: 0.22;
+  margin-bottom: 8px;
+  flex-shrink: 0;
 }
 
 .page-header {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
   color: #8B1E0F;
-  /* Vermilion Red Header */
   border-bottom: 1px solid rgba(139, 30, 15, 0.15);
-  padding-bottom: 4px;
-  letter-spacing: 1px;
+  padding-bottom: 5px;
+  letter-spacing: 1.5px;
   text-align: center;
 }
 
 .page-text {
   font-family: 'Lora', serif;
-  font-size: 9.5px;
-  line-height: 1.5;
+  font-size: 11px;
+  line-height: 1.65;
   color: #2A1A10;
-  margin: 8px 10px;
+  margin: 10px 12px;
   font-style: italic;
 }
 
 .page-text::first-letter {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: bold;
   color: #8B1E0F;
-  /* Red drop-cap */
   float: left;
   margin-right: 4px;
   line-height: 1;
@@ -5875,12 +6077,12 @@ textarea.form-control {
 
 .page-footer {
   font-family: 'Space Mono', monospace;
-  font-size: 7.5px;
+  font-size: 8.5px;
   color: #8B1E0F;
   opacity: 0.8;
   text-align: center;
   border-top: 1px solid rgba(139, 30, 15, 0.1);
-  padding-top: 4px;
+  padding-top: 5px;
 }
 
 .page-node.flipped {
@@ -5950,4 +6152,4 @@ textarea.form-control {
   background-blend-mode: multiply !important;
   background-size: 600px 600px !important;
   background-repeat: repeat !important;
-}
+}
